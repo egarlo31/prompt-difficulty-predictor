@@ -29,7 +29,19 @@
         <span class="material-symbols-outlined header-icon">terminal</span>
         <div class="header-text">
           <h1>Prompt Difficulty Predictor</h1>
-          <span class="header-badge">Target: Llama 3 8B</span>
+          <div class="header-badges">
+            <span class="header-badge">Target: Llama 3 8B</span>
+            <button
+              id="ollamaStatusBadge"
+              class="header-badge status-badge checking"
+              onclick="handleStatusBadgeClick()"
+              title="Estado de conexión con Ollama. Clic para verificar."
+              type="button"
+            >
+              <span class="status-dot"></span>
+              <span id="ollamaStatusText">Comprobando Ollama...</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -111,6 +123,77 @@
         </div>
       </section>
     </main>
+
+    <!-- Modal Pop-up: Ollama no conectado -->
+    <div
+      id="ollamaModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      style="display: none;"
+    >
+      <div class="modal-card">
+        <button
+          class="modal-close-btn"
+          id="modalCloseBtn"
+          onclick="closeOllamaModal()"
+          aria-label="Cerrar ventana emergente"
+          type="button"
+        >
+          &times;
+        </button>
+
+        <div class="modal-header">
+          <div class="modal-icon-container">
+            <span class="material-symbols-outlined modal-icon">cloud_off</span>
+          </div>
+          <h2 id="modalTitle" class="modal-title">Ollama no está conectado</h2>
+          <p class="modal-subtitle">
+            Se requiere una conexión activa con el servidor local de Ollama para predecir la dificultad del prompt.
+          </p>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-info-box">
+            <div class="modal-info-title">
+              <span class="material-symbols-outlined info-icon">terminal</span>
+              <span>¿Cómo iniciar Ollama?</span>
+            </div>
+            <ol class="modal-steps">
+              <li>Abre una terminal en tu sistema.</li>
+              <li>Ejecuta el comando: <code>ollama serve</code></li>
+              <li>Asegúrate de tener el modelo: <code>ollama pull llama3:8b</code></li>
+            </ol>
+          </div>
+
+          <div class="modal-error-box" id="modalErrorContainer">
+            <span class="material-symbols-outlined error-icon">warning</span>
+            <span id="modalErrorDetail">El servicio de Ollama en http://localhost:11434 no responde.</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            class="modal-btn-retry"
+            id="modalRetryBtn"
+            onclick="retryOllamaConnection()"
+            type="button"
+          >
+            <span class="material-symbols-outlined btn-icon" id="retryIcon">refresh</span>
+            <span id="retryText">Reintentar Conexión</span>
+          </button>
+          <button
+            class="modal-btn-dismiss outlinedButton"
+            id="modalDismissBtn"
+            onclick="closeOllamaModal()"
+            type="button"
+          >
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
 
     <footer>
       <p>&copy; 2026 Prompt Difficulty Predictor • Llama 3 8B Evaluation</p>

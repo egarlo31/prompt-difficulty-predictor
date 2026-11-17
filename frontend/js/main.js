@@ -199,6 +199,177 @@ function renderResult(data) {
 }
 
 /**
+ * Estado y caché de conexión con Ollama
+ */
+let ollamaState = {
+  connected: false,
+  checkedAt: 0,
+  models: [],
+  error: null,
+};
+
+/**
+ * Actualiza la apariencia del indicador de estado en la cabecera
+ */
+function updateOllamaBadgeUI(state, models = []) {
+  const badge = document.getElementById("ollamaStatusBadge");
+  const text = document.getElementById("ollamaStatusText");
+  if (!badge || !text) return;
+
+  badge.classList.remove("online", "offline", "checking");
+  badge.classList.add(state);
+
+  if (state === "online") {
+    const modelCount = models.length;
+    text.innerText = modelCount > 0 ? `Ollama Online (${modelCount})` : "Ollama Conectado";
+    badge.title = `Ollama activo. Modelos: ${models.join(", ") || "Sin modelos"}. Clic para re-verificar.`;
+  } else if (state === "offline") {
+    text.innerText = "Ollama Offline";
+    badge.title = "Ollama no está conectado. Clic para ver cómo solucionarlo.";
+  } else {
+    text.innerText = "Comprobando Ollama...";
+    badge.title = "Comprobando estado de Ollama...";
+  }
+}
+
+/**
+ * Consulta si el servicio local de Ollama está conectado y activo
+ */
+async function checkOllamaStatus(force = false) {
+  const now = Date.now();
+  if (!force && now - ollamaState.checkedAt < 4000) {
+    return ollamaState.connected;
+  }
+
+  updateOllamaBadgeUI("checking");
+
+  const candidates = [
+    "/api/v1/ollama/status",
+    "http://localhost:8000/api/v1/ollama/status",
+    "http://127.0.0.1:8000/api/v1/ollama/status",
+  ];
+
+  let statusData = null;
+  for (const url of candidates) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (res.ok) {
+        statusData = await res.json();
+        break;
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  if (statusData && statusData.connected) {
+    ollamaState = {
+      connected: true,
+      checkedAt: Date.now(),
+      models: statusData.models || [],
+      error: null,
+    };
+    updateOllamaBadgeUI("online", statusData.models);
+    return true;
+  } else {
+    const errorMsg =
+      (statusData && statusData.error) ||
+      "No se pudo conectar con Ollama en http://localhost:11434.";
+    ollamaState = {
+      connected: false,
+      checkedAt: Date.now(),
+      models: [],
+      error: errorMsg,
+    };
+    updateOllamaBadgeUI("offline");
+    return false;
+  }
+}
+
+/**
+ * Muestra el pop-up modal de advertencia cuando Ollama no está conectado
+ */
+function showOllamaModal(customError) {
+  const modal = document.getElementById("ollamaModal");
+  if (!modal) return;
+
+  const errorDetail = document.getElementById("modalErrorDetail");
+  if (errorDetail) {
+    errorDetail.innerText =
+      customError ||
+      ollamaState.error ||
+      "El servicio de Ollama en http://localhost:11434 no responde.";
+  }
+
+  modal.style.display = "flex";
+  requestAnimationFrame(() => {
+    modal.classList.add("active");
+  });
+}
+
+/**
+ * Cierra el pop-up modal
+ */
+function closeOllamaModal() {
+  const modal = document.getElementById("ollamaModal");
+  if (!modal) return;
+
+  modal.classList.remove("active");
+  setTimeout(() => {
+    modal.style.display = "none";
+  }, 280);
+}
+
+/**
+ * Reintenta la conexión con Ollama desde el botón del modal
+ */
+async function retryOllamaConnection() {
+  const retryBtn = document.getElementById("modalRetryBtn");
+  const retryIcon = document.getElementById("retryIcon");
+  const retryText = document.getElementById("retryText");
+
+  retryBtn.disabled = true;
+  if (retryIcon) retryIcon.classList.add("spin-icon");
+  if (retryText) retryText.innerText = "Comprobando...";
+
+  const connected = await checkOllamaStatus(true);
+
+  if (connected) {
+    if (retryText) retryText.innerText = "¡Conectado!";
+    setTimeout(() => {
+      closeOllamaModal();
+      if (retryIcon) retryIcon.classList.remove("spin-icon");
+      if (retryText) retryText.innerText = "Reintentar Conexión";
+      retryBtn.disabled = false;
+    }, 600);
+  } else {
+    const errorDetail = document.getElementById("modalErrorDetail");
+    if (errorDetail) {
+      errorDetail.innerText =
+        ollamaState.error ||
+        "Ollama sigue sin responder en http://localhost:11434. Asegúrate de ejecutar 'ollama serve'.";
+    }
+    if (retryIcon) retryIcon.classList.remove("spin-icon");
+    if (retryText) retryText.innerText = "Reintentar Conexión";
+    retryBtn.disabled = false;
+  }
+}
+
+/**
+ * Maneja el clic en el badge de estado de la cabecera
+ */
+function handleStatusBadgeClick() {
+  if (ollamaState.connected) {
+    checkOllamaStatus(true);
+  } else {
+    showOllamaModal();
+  }
+}
+
+/**
  * Consulta el endpoint de predicción del backend FastAPI
  */
 async function callPredictionAPI(prompt) {
@@ -215,19 +386,33 @@ async function callPredictionAPI(prompt) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: prompt, model_target: "llama3-8b" }),
       });
-      if (response && response.ok) {
-        return await response.json();
+
+      if (response.ok) {
+        const json = await response.json();
+        return { success: true, data: json };
+      } else {
+        const errData = await response.json().catch(() => ({}));
+        return {
+          success: false,
+          status: response.status,
+          detail: errData.detail || `Error del servidor (${response.status})`,
+        };
       }
     } catch {
-      // Intenta el siguiente candidato si este falló por red o CORS
       continue;
     }
   }
-  return null;
+
+  return {
+    success: false,
+    status: 0,
+    detail: "No se pudo comunicar con el servidor backend.",
+  };
 }
 
 /**
- * Ejecuta la predicción conectando con el backend FastAPI
+ * Ejecuta la predicción conectando con el backend FastAPI,
+ * con un GUARD que verifica que Ollama esté conectado antes de intentar predecir.
  */
 async function predictDifficulty() {
   const input = document.getElementById("inputText");
@@ -239,15 +424,26 @@ async function predictDifficulty() {
     return;
   }
 
+  // =========================================================================
+  // GUARD: Evita predecir si no se ha conectado con Ollama.
+  // Si no está conectado, muestra el pop-up informativo y detiene el proceso.
+  // =========================================================================
+  const isConnected = await checkOllamaStatus(true);
+  if (!isConnected) {
+    showOllamaModal(ollamaState.error);
+    return; // Detiene completamente el intento de predicción
+  }
+
   const predictBtn = document.getElementById("predictBtn");
   const originalBtnText = predictBtn.innerText;
   predictBtn.disabled = true;
   predictBtn.innerText = "Analizando...";
 
   try {
-    const data = await callPredictionAPI(prompt);
+    const apiResult = await callPredictionAPI(prompt);
 
-    if (data) {
+    if (apiResult.success && apiResult.data) {
+      const data = apiResult.data;
       const badgeMap = {
         Easy: "easy",
         Medium: "medium",
@@ -260,20 +456,52 @@ async function predictDifficulty() {
         successRate: data.estimated_success_rate ?? 50.0,
         wordCount: data.details?.word_count ?? prompt.split(/\s+/).length,
         lineCount: data.details?.line_count ?? prompt.split("\n").length,
-        description: data.details?.description || "Predicción generada por el backend API.",
+        description:
+          data.details?.description || "Predicción generada con soporte de Ollama.",
         targetModel: data.model_target || "Llama 3 8B",
       });
     } else {
-      // Fallback local en caso de que el backend no esté accesible
-      const localData = estimatePromptDifficultyLocally(prompt);
-      renderResult(localData);
+      // Si el backend reporta desconexión con Ollama (código 503 u otro)
+      if (
+        apiResult.status === 503 ||
+        (apiResult.detail && apiResult.detail.toLowerCase().includes("ollama"))
+      ) {
+        ollamaState.connected = false;
+        updateOllamaBadgeUI("offline");
+        showOllamaModal(apiResult.detail);
+        return;
+      }
+
+      alert("Error al procesar la predicción: " + apiResult.detail);
     }
   } catch (error) {
     console.error("Error en la predicción:", error);
-    const localData = estimatePromptDifficultyLocally(prompt);
-    renderResult(localData);
+    alert("Ocurrió un error inesperado al procesar la predicción.");
   } finally {
     predictBtn.disabled = false;
     predictBtn.innerText = originalBtnText;
   }
 }
+
+// Event listeners para cerrar el modal y verificar estado inicial
+document.addEventListener("DOMContentLoaded", () => {
+  // Comprobar estado inicial de Ollama al cargar la página
+  checkOllamaStatus();
+
+  // Cerrar modal con tecla Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeOllamaModal();
+    }
+  });
+
+  // Cerrar modal al hacer clic en el backdrop exterior
+  const modalOverlay = document.getElementById("ollamaModal");
+  if (modalOverlay) {
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) {
+        closeOllamaModal();
+      }
+    });
+  }
+});

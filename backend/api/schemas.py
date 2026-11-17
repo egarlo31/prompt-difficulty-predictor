@@ -46,3 +46,11 @@ class PredictionResponse(BaseModel):
     )
     model_target: str = Field(..., description="Modelo de referencia evaluado")
     details: PredictionDetails
+
+
+class OllamaStatusResponse(BaseModel):
+    """Esquema de estado de conexión y modelos de Ollama."""
+    connected: bool = Field(..., description="Indica si Ollama está accesible localmente")
+    host: str = Field(..., description="Dirección del host de Ollama")
+    models: List[str] = Field(default_factory=list, description="Lista de modelos disponibles en Ollama")
+    error: Optional[str] = Field(None, description="Mensaje de error si la conexión falló")

@@ -2,18 +2,26 @@ from fastapi import APIRouter, HTTPException
 
 try:
     from backend.api.schemas import (
+        OllamaStatusResponse,
         PredictionDetails,
         PredictionRequest,
         PredictionResponse,
     )
 except ImportError:
     from api.schemas import (
+        OllamaStatusResponse,
         PredictionDetails,
         PredictionRequest,
         PredictionResponse,
     )
 
+try:
+    from inference.ollama_gateway import OllamaGateway
+except ImportError:
+    from ollama_gateway import OllamaGateway
+
 router = APIRouter(prefix="/api/v1", tags=["prediction"])
+ollama_gateway = OllamaGateway()
 
 
 @router.get("/health")
@@ -26,6 +34,20 @@ def health_check():
     }
 
 
+@router.get("/ollama/status", response_model=OllamaStatusResponse)
+def get_ollama_status():
+    """Endpoint para verificar el estado de conexión con el servicio local de Ollama."""
+    connected = ollama_gateway.is_connected()
+    models = ollama_gateway.get_models() if connected else []
+    error = None if connected else "No se pudo conectar con Ollama en http://localhost:11434"
+    return OllamaStatusResponse(
+        connected=connected,
+        host=ollama_gateway.host,
+        models=models,
+        error=error,
+    )
+
+
 @router.post("/predict", response_model=PredictionResponse)
 def predict_difficulty(request: PredictionRequest):
     """
@@ -33,12 +55,23 @@ def predict_difficulty(request: PredictionRequest):
 
     Sigue el contrato definido en T-06 con el predictor provisional (T-08),
     previo a la integración del modelo Deep Learning final (T-24).
+    Incluye un guard que verifica la conexión con Ollama antes de predecir.
     """
     prompt = request.prompt.strip()
     if not prompt:
         raise HTTPException(
             status_code=400,
             detail="El prompt de programación no puede estar vacío.",
+        )
+
+    # Guard: evitamos procesar la predicción si Ollama no está conectado
+    if not ollama_gateway.is_connected():
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "No se pudo conectar con Ollama. Asegúrese de que el servicio esté ejecutándose "
+                "('ollama serve') en http://localhost:11434 antes de predecir."
+            ),
         )
 
     text = prompt.lower()

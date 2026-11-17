@@ -40,3 +40,26 @@ def test_predict_endpoint_empty():
     payload = {"prompt": "   "}
     response = client.post("/api/v1/predict", json=payload)
     assert response.status_code == 422 or response.status_code == 400
+
+
+def test_ollama_status_endpoint():
+    response = client.get("/api/v1/ollama/status")
+    assert response.status_code == 200
+    data = response.json()
+    assert "connected" in data
+    assert "host" in data
+    assert "models" in data
+
+
+def test_predict_guard_when_ollama_disconnected(monkeypatch):
+    from backend.api import endpoints
+
+    monkeypatch.setattr(endpoints.ollama_gateway, "is_connected", lambda: False)
+
+    payload = {
+        "prompt": "Escribe una funcion que sume dos numeros a y b",
+        "model_target": "llama3-8b",
+    }
+    response = client.post("/api/v1/predict", json=payload)
+    assert response.status_code == 503
+    assert "Ollama" in response.json()["detail"]
