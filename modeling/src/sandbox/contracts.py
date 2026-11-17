@@ -2,14 +2,22 @@
 from dataclasses import asdict, dataclass
 from typing import Literal, Protocol
 
+from modeling.src.config import (
+    SANDBOX_CPU_COUNT,
+    SANDBOX_MEMORY_MB,
+    SANDBOX_OUTPUT_BYTES,
+    SANDBOX_PROCESS_COUNT,
+    SANDBOX_WALL_TIME_SECONDS,
+)
+
 
 @dataclass(frozen=True)
 class SandboxLimits:
-    wall_time_seconds: int = 5
-    memory_mb: int = 256
-    cpu_count: int = 1
-    process_count: int = 32
-    output_bytes: int = 65536
+    wall_time_seconds: int = SANDBOX_WALL_TIME_SECONDS
+    memory_mb: int = SANDBOX_MEMORY_MB
+    cpu_count: int = SANDBOX_CPU_COUNT
+    process_count: int = SANDBOX_PROCESS_COUNT
+    output_bytes: int = SANDBOX_OUTPUT_BYTES
     network_enabled: bool = False
 
     def __post_init__(self):
@@ -31,6 +39,8 @@ class SandboxResult:
     stdout: str = ""
     stderr: str = ""
     wall_time_seconds: float | None = None
+    passed_tests: int = 0
+    total_tests: int = 0
 
 
 class SandboxRunner(Protocol):

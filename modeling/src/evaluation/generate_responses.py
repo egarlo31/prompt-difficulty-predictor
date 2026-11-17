@@ -3,15 +3,15 @@ import threading
 import time
 
 from backend.local_llm.ollama_adapter import OllamaAdapter
+from modeling.src.config import (
+    DEFAULT_HOST,
+    DEFAULT_LIMIT,
+    DEFAULT_MODEL,
+    DEFAULT_OLLAMA_OPTIONS,
+)
 
-MODEL = "llama3.1:8b"
-OPTIONS = {
-    "temperature": 0.0,
-    "top_p": 1.0,
-    "seed": 42,
-    "num_ctx": 4096,
-    "num_predict": 512,
-}
+MODEL = DEFAULT_MODEL
+OPTIONS = dict(DEFAULT_OLLAMA_OPTIONS)
 
 
 class EvaluationRunner:
@@ -83,9 +83,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate responses from prompt JSONL")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--host", default="http://localhost:11434")
-    parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--host", default=DEFAULT_HOST)
+    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     args = parser.parse_args()
     if args.limit < 1:
         parser.error("--limit must be positive")

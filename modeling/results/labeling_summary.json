@@ -1,0 +1,16 @@
+{
+  "run_id": "prod-llama31-01",
+  "exported": 48,
+  "excluded_unevaluated": 2,
+  "excluded_by_status": {
+    "requires_interactive_judge": 1,
+    "invalid_test_spec": 1
+  },
+  "class_distribution": {
+    "Easy": 2,
+    "Medium": 0,
+    "Hard": 0,
+    "Cannot Solve": 46
+  },
+  "output_path": "modeling/data/processed/labeled_prompts.jsonl"
+}
