@@ -1,0 +1,12 @@
+[
+  "log_caracteres",
+  "log_palabras",
+  "log_lineas",
+  "n_ejemplos",
+  "n_restricciones",
+  "log_cantidad_numeros",
+  "log10_numero_maximo",
+  "proporcion_simbolos",
+  "menciona_modulo",
+  "menciona_consultas"
+]
