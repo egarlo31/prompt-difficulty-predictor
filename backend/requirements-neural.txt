@@ -1,0 +1,3 @@
+-r requirements.txt
+-r ../modeling/neural_network/requirement_neural_network.txt
+scikit-learn==1.6.1
