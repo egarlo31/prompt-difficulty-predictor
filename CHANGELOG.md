@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed uninstall before the first startup: the installed launcher can be
+  removed without Docker when its managed checkout is absent; purge still
+  requires confirmation and leaves any Docker resources untouched.
 - Added a CPU Docker Compose deployment, localhost frontend and neural readiness endpoint.
 - Added an installable `predictor` launcher with fast-forward updates, isolated Compose lifecycle, cache preservation and guarded uninstall/purge.
 - Added a reusable opt-in post-training threshold policy; original argmax remains the default.

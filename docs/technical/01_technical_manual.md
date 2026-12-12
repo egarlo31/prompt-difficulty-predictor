@@ -57,6 +57,13 @@ Actual predictions vary with prompt, checkpoint, encoder and numerical runtime. 
 
 `install.sh` selects an existing writable PATH directory when possible, supports an explicit directory, refuses unrelated executables, and uses `sudo` only for a protected destination. It adds an installed-command marker; it does not edit shell configuration. `bin/predictor` clones into a separate managed checkout and writes an ownership marker for new clones, fetches and fast-forwards without reset, uses a project-specific Compose name, builds when the image revision label differs, checks readiness and opens a browser when available. Uninstall refuses unmarked checkouts; purge additionally checks for local/ignored files, shared project volumes, and containers using the image. Existing old clones without a marker require manual review. Do not set `PDP_REPO_DIR` to a development checkout.
 
+When `PDP_REPO_DIR` is absent, both uninstall modes verify the installed-command
+marker and remove only that executable without invoking Docker or Git. Purge
+still requires `yes`. Docker resources are not inspected or removed: an absent
+checkout does not prove that no resources remain from an earlier installation.
+An existing directory or dangling symlink is not treated as an absent checkout;
+the normal Docker and ownership safeguards still apply.
+
 To maintain the model, validate a replacement checkpoint, matching architecture, scaler, feature order, class order and encoder on an independently held-out dataset; provide them through a compatible deployment change. Threshold configuration is tied to the original checkpoint hash and must be re-evaluated for a new checkpoint. Preserve the old artifacts and provenance. Update dependencies with a fresh build and compatibility tests, especially pinned Transformers; not all requirements are fully locked. Frontend files are under `frontend/`; API routing and schemas are in `backend/api/`. New routes should preserve existing contracts. Add shell commands to `bin/predictor` and document their resource ownership and failure behavior.
 
 ```bash

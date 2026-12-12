@@ -75,16 +75,41 @@ update_repo() {
     check_checkout
     printf '[OK] Repository ready\n'
 }
+find_installed_launcher() {
+    cli=$(command -v "$0" 2>/dev/null || printf '%s' "$0")
+    [ -f "$cli" ] && [ ! -L "$cli" ] && grep -q '^# PDP_INSTALLED_LAUNCHER$' "$cli" || fail 'Run uninstall from an installed launcher, not from the source checkout. Rerun install.sh to update an older launcher.'
+}
+remove_installed_launcher() {
+    if [ -w "$(dirname "$cli")" ]; then
+        rm -- "$cli"
+    else
+        need sudo
+        printf 'Administrator access is required to remove %s.\n' "$cli"
+        sudo rm -- "$cli"
+    fi
+    printf '[OK] Installed launcher removed: %s\n' "$cli"
+}
 uninstall_app() {
     purge=$1
+    find_installed_launcher
+    if [ ! -e "$REPO_DIR" ] && [ ! -L "$REPO_DIR" ]; then
+        printf '[INFO] No managed checkout exists at %s.\n' "$REPO_DIR"
+        printf '[INFO] Docker resources, if any, were not inspected or removed.\n'
+        if [ "$purge" = yes ]; then
+            printf 'Remove the installed launcher? Any Docker resources will be retained. Type yes to continue: '
+            IFS= read -r answer || fail 'Confirmation not received; nothing removed.'
+            [ "$answer" = yes ] || fail 'Purge cancelled; nothing removed.'
+        fi
+        remove_installed_launcher
+        return
+    fi
+    check_docker
     check_checkout
     check_project_ownership
     need git
     marker="$REPO_DIR/.git/pdp-managed-project"
     [ ! -L "$REPO_DIR" ] && [ -f "$marker" ] && [ ! -L "$marker" ] || fail 'This checkout has no trusted launcher ownership marker. Refusing to uninstall its resources.'
     [ "$(cat "$marker")" = "$PROJECT" ] || fail 'Checkout belongs to a different launcher project.'
-    cli=$(command -v "$0" 2>/dev/null || printf '%s' "$0")
-    [ -f "$cli" ] && [ ! -L "$cli" ] && grep -q '^# PDP_INSTALLED_LAUNCHER$' "$cli" || fail 'Run uninstall from an installed launcher, not from the source checkout. Rerun install.sh to update an older launcher.'
     if [ "$purge" = yes ]; then
         root=$(CDPATH= cd -- "$REPO_DIR" && pwd -P)
         home=$(CDPATH= cd -- "$HOME" && pwd -P)
@@ -123,14 +148,7 @@ uninstall_app() {
     else
         printf '[OK] Managed checkout, model artifacts, image and cache preserved.\n'
     fi
-    if [ -w "$(dirname "$cli")" ]; then
-        rm -- "$cli"
-    else
-        need sudo
-        printf 'Administrator access is required to remove %s.\n' "$cli"
-        sudo rm -- "$cli"
-    fi
-    printf '[OK] Installed launcher removed: %s\n' "$cli"
+    remove_installed_launcher
 }
 start_app() {
     update_repo
@@ -190,12 +208,14 @@ if [ "$#" -eq 2 ]; then
     [ "$command_name" = uninstall ] && [ "$2" = --purge ] || { usage >&2; exit 2; }
     purge=yes
 fi
-case "$PORT" in ''|*[!0-9]*) fail 'PDP_PORT must be a port number from 1 to 65535.' ;; esac
-[ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ] || fail 'PDP_PORT must be a port number from 1 to 65535.'
-case "$READY_TIMEOUT" in ''|*[!0-9]*) fail 'PDP_READY_TIMEOUT must be a positive number of seconds.' ;; esac
-[ "$READY_TIMEOUT" -gt 0 ] || fail 'PDP_READY_TIMEOUT must be positive.'
+if [ "$command_name" != uninstall ]; then
+    case "$PORT" in ''|*[!0-9]*) fail 'PDP_PORT must be a port number from 1 to 65535.' ;; esac
+    [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ] || fail 'PDP_PORT must be a port number from 1 to 65535.'
+    case "$READY_TIMEOUT" in ''|*[!0-9]*) fail 'PDP_READY_TIMEOUT must be a positive number of seconds.' ;; esac
+    [ "$READY_TIMEOUT" -gt 0 ] || fail 'PDP_READY_TIMEOUT must be positive.'
+fi
 printf 'Prompt Difficulty Predictor\n\n'
-check_docker
+if [ "$command_name" != uninstall ]; then check_docker; fi
 case "$command_name" in
     start|update) need curl; start_app; [ "$command_name" != start ] || open_browser ;;
     restart) need curl; check_checkout; check_project_ownership; compose stop; start_app; open_browser ;;

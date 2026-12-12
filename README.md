@@ -60,6 +60,12 @@ For a port conflict use `PDP_PORT=8002 predictor`. Compose binds localhost only.
 
 Each start fetches the Git remote and allows only fast-forward updates; local changes are never reset. Updating the application does not update the installed launcher automatically: review and rerun the managed checkout's `install.sh` to update it. Standard uninstallation retains model files and cache. Purge requires typing `yes`, refuses dirty or unowned checkouts and volumes used by unrelated containers, and never intentionally removes the original development checkout. Older managed checkouts created before ownership markers must be reviewed manually; they are not automatically purged.
 
+If the managed checkout does not exist, either uninstall command can remove the
+installed launcher without Docker; `--purge` still asks for confirmation. No
+Docker resources are inspected or removed in this case. If a checkout was
+previously deleted independently, any remaining containers, images or volumes
+must be reviewed separately.
+
 ## Direct Docker alternative
 
 From this repository checkout:

@@ -111,6 +111,12 @@ Si el puerto está ocupado: `PDP_PORT=8002 predictor`. Para experimentar: `PDP_D
 
 `predictor uninstall` detiene y elimina los contenedores del proyecto administrado y el comando instalado. Conserva el repositorio administrado, los artefactos del modelo, la imagen y el volumen de caché. `predictor uninstall --purge` solicita escribir `yes` y también elimina la copia administrada limpia y sus volúmenes; elimina la imagen propia solo si ningún otro contenedor la usa. La copia original de desarrollo no se elimina.
 
+Si todavía no has iniciado la aplicación y no existe la copia administrada, ambos
+comandos pueden retirar el lanzador aunque Docker esté detenido o no esté
+instalado. `--purge` sigue solicitando `yes`. En este caso no se inspeccionan ni
+eliminan recursos de Docker: si la copia se borró previamente por separado,
+pueden quedar contenedores, imágenes o volúmenes que debes revisar por tu cuenta.
+
 Por seguridad, el borrado completo rechaza carpetas con cambios, archivos no rastreados o ignorados, volúmenes usados por otro proyecto y carpetas sin la marca de propiedad del lanzador. Las copias administradas creadas por versiones antiguas sin esa marca no se eliminan automáticamente. Respalda tus datos y revisa esas carpetas manualmente. No ejecutes el comando desde dentro de la carpeta que deseas borrar. Si instalaste el comando en un directorio protegido, puede solicitar `sudo` para retirarlo.
 
 ## 12. Solución de problemas
