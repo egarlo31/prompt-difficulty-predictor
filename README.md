@@ -1,16 +1,28 @@
 # Prompt Difficulty Predictor
 
-A FastAPI application and frontend for classifying programming problems using a
-neural network trained on TACO difficulty labels. The model does **not** predict
-or validate Llama's success rate.
+A research prototype that classifies programming-problem statements using TACO difficulty labels. Its objective is to explore prompt difficulty; the current neural checkpoint does **not** estimate or validate Llama success rates.
 
-## Install the `predictor` command
+The application provides a Spanish web interface, a FastAPI API, Jina embeddings, ten numerical features, a trained hybrid PyTorch network, and optional post-training decision thresholds. Docker Compose runs inference on CPU. The `predictor` command manages installation, updates, readiness and removal.
 
-Requirements: macOS or Linux, Git, Docker with Docker Compose, `curl`, several
-GB of free RAM and disk, and Internet access for installation and the first
-Jina encoder download. Start Docker Desktop or the Docker daemon first.
+```mermaid
+flowchart LR
+    CLI[predictor] --> Compose[Docker Compose]
+    Browser --> API[FastAPI + frontend]
+    Compose --> API
+    API --> Jina[Jina encoder]
+    API --> Features[Numerical features + scaler]
+    Jina --> Model[Neural network + decision policy]
+    Features --> Model
+    Model --> Browser
+```
 
-Review the repository and installer, then install without administrator rights:
+## Requirements
+
+macOS or Linux; Git; Docker with the Compose plugin; `curl`; Internet for clone, image build and first Jina download; and several GB of RAM and disk. These are practical estimates, not measured minimums. No host Python, PyTorch, Ollama, NVIDIA driver or GPU is required. macOS/Docker Desktop has been tested; Linux remains to be verified.
+
+## Quick installation
+
+On a clean computer, start Docker, then review the repository and installer before executing it:
 
 ```bash
 git clone https://github.com/egarlo31/prompt-difficulty-predictor.git
@@ -18,60 +30,57 @@ cd prompt-difficulty-predictor
 cat install.sh
 cat bin/predictor
 ./install.sh
+predictor --help
 ```
 
-If the installer reports that `~/.local/bin` is missing from `PATH`, follow the
-printed instructions and restart the shell. Then, from any directory:
+The installer prefers writable directories already on `PATH`, including user-local and standard Homebrew or `/usr/local/bin` locations where available. It requests administrator access only when the chosen destination needs it. Set `PDP_BIN_DIR` to choose a directory. It never changes shell configuration. If no suitable directory is on `PATH`, follow its printed temporary PATH instruction or invoke the command by full path.
+
+## Quick start
 
 ```bash
 predictor
 ```
 
-The command manages a separate checkout at
-`~/.local/share/prompt-difficulty-predictor`, fetches updates using a
-fast-forward-only merge, starts Docker Compose, and verifies real neural
-inference before opening `http://localhost:8001/`. The first launch may take
-several minutes to build the image and download Jina. Docker stores the encoder
-in a persistent named volume; stopping or restarting retains it.
+The command clones or fast-forwards a separate managed checkout, builds as needed, starts the service, performs an actual neural readiness check and opens <http://localhost:8001/>. First startup can take several minutes while Jina downloads. The Hugging Face cache is retained in a project-specific Docker volume.
+
+| Command | Effect |
+|---|---|
+| `predictor` or `predictor start` | Update, start, verify and open the interface. |
+| `predictor stop` | Stop the managed service and preserve data. |
+| `predictor restart` | Stop, update and start. |
+| `predictor update` | Update and start, without opening the browser. |
+| `predictor status` / `predictor logs` | Show containers / follow logs. |
+| `predictor uninstall` | Remove managed containers and the installed command; preserve checkout, image and cache. |
+| `predictor uninstall --purge` | After confirmation, also remove the clean managed checkout and its cache; remove its image only if unused. |
+| `predictor --help` | Show options. |
+
+For a port conflict use `PDP_PORT=8002 predictor`. Compose binds localhost only. `PDP_DECISION_POLICY=threshold predictor` opts into the experimental threshold policy; `argmax` is the default. Keep custom environment settings when invoking lifecycle commands. See the [user manual](docs/user/01_user_manual.md) for other configuration and troubleshooting.
+
+## Updates and removal
+
+Each start fetches the Git remote and allows only fast-forward updates; local changes are never reset. Updating the application does not update the installed launcher automatically: review and rerun the managed checkout's `install.sh` to update it. Standard uninstallation retains model files and cache. Purge requires typing `yes`, refuses dirty or unowned checkouts and volumes used by unrelated containers, and never intentionally removes the original development checkout. Older managed checkouts created before ownership markers must be reviewed manually; they are not automatically purged.
+
+## Direct Docker alternative
+
+From this repository checkout:
 
 ```bash
-predictor start     # update, start, check readiness, and open the browser
-predictor update    # update, build if needed, start, and check readiness
-predictor stop      # stop only this launcher's application
-predictor restart   # stop and start again
-predictor status
-predictor logs
-predictor --help
+docker compose up --build
+# another terminal:
+docker compose logs -f
+# stop and remove containers, preserving cache:
+docker compose down
 ```
 
-The launcher refuses to update a checkout with local changes, a different
-origin, no upstream, or a non-fast-forward branch. Resolve the Git state yourself;
-it never resets your files. Git uses your existing authentication settings.
-It checks for updates on each start, so startup requires Git remote access even
-when the model is cached. The launcher uses an isolated Compose project name;
-it does not stop services from another project.
-To update the installed launcher itself after a repository update, review and
-rerun `~/.local/share/prompt-difficulty-predictor/install.sh` (or use your
-custom `PDP_REPO_DIR`). The launcher does not overwrite itself automatically.
+The frontend is at <http://localhost:8001/>, API docs at <http://localhost:8001/docs>, health at `/api/v1/health` and neural readiness at `/api/v1/ready`. The direct Compose project is separate from the launcher-managed project; they cannot use the same host port simultaneously.
 
-If port 8001 is in use, use a different localhost-only port consistently across
-commands, for example:
+## Documentation and results
 
-```bash
-PDP_PORT=8002 predictor
-PDP_PORT=8002 predictor status
-```
+- [Manual de usuario en español](docs/user/01_user_manual.md)
+- [Technical manual](docs/technical/01_technical_manual.md) and [architecture](docs/architecture/01_architecture_overview.md)
+- [Neural audit](modeling/results/diagnostics/report.md) and [threshold tuning results](modeling/results/threshold_tuning/report.md)
+- [Changelog](CHANGELOG.md) and [release description](docs/technical/release_description.md)
 
-Other settings: `PDP_REPO_DIR` selects the managed checkout, `PDP_REPO_URL`
-selects a compatible Git source, `PDP_READY_TIMEOUT` sets the readiness timeout
-in seconds (default 900), and `PDP_BIN_DIR` changes the installer destination.
-The neural predictor is mandatory in Compose. Set `PDP_DECISION_POLICY=threshold`
-to opt into the tuned rule; the default `argmax` is retained because the tuned
-rule did not show a conclusive evaluation improvement. Confidence is the selected
-class's original uncalibrated softmax value. Ollama and a GPU are not required.
+## Known limitations
 
-The launcher verifies `/api/v1/ready`, which runs a real neural prediction;
-`/api/v1/health` only checks that the API is responding. In headless Linux,
-the launcher prints the URL without trying to open a browser. See
-[backend/README.md](backend/README.md) for local Python usage and
-[the threshold report](modeling/results/threshold_tuning/report.md) for its limits.
+The original model's exact training partition and Jina training revision are unavailable. Short prompts differ markedly from full TACO statements; the classifier often labeled short probes Easy. Threshold tuning showed an inconclusive evaluation gain, so it is opt-in. Softmax values are not calibrated correctness probabilities, and `Cannot Solve` maps to TACO VERY_HARD, not LLM incapacity. The launcher fetches Git on every start, so cached model files alone do not make the launcher offline. See the manuals for safeguards and limitations.

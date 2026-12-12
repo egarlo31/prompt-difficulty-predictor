@@ -1,6 +1,8 @@
+> Historical project or experimental snapshot. Current implementation and deployment are described in the [technical manual](../technical/01_technical_manual.md); reported past results are not proof of current performance.
+
 # Practical project plan
 
-## Current usable workflow
+## Historical experimental workflow
 
 1. Use `TacoDataset` and `PromptOperation` through
    `modeling/notebooks/01_dataset_construction.ipynb`.
@@ -28,8 +30,7 @@ actual LiveCodeBench extraction.
    provenance and distinguish stdin, function-call and interactive problems.
 4. **Measure before labeling.** Only tested solutions can contribute to pass rates
    and difficulty labels. Technical generation failures need separate treatment.
-5. **Train after labels exist.** Start with a small baseline before choosing a
-   neural architecture or a deployment design.
+5. **Develop model-specific labels.** Evaluate separately from the existing TACO-label neural classifier.
 
 These are pending steps, not features provided by the current code. This
 update did not implement any of them or execute generated solutions.

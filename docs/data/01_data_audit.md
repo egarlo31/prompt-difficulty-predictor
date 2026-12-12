@@ -1,3 +1,5 @@
+> Historical project or experimental snapshot. Current implementation and deployment are described in the [technical manual](../technical/01_technical_manual.md); reported past results are not proof of current performance.
+
 # Local TACO data audit
 
 Reviewed on 2026-10-26 against local Arrow shards and stored repository reports.

@@ -1,3 +1,5 @@
+> Historical project or experimental snapshot. Current implementation and deployment are described in the [technical manual](../technical/01_technical_manual.md); reported past results are not proof of current performance.
+
 # Documentación de la red neuronal: predictor de dificultad de prompts
 
 Proyecto de Redes Neuronales y Aprendizaje Profundo · ESCOM, IPN · Avance al corte de diciembre de 2026
@@ -89,12 +91,11 @@ Se eligió el F1 macro y no la exactitud porque las clases están desbalanceadas
 | Archivo | Ubicación | Para qué sirve |
 |---|---|---|
 | `network.py` | `modeling/neural_network/` | La red completa y la línea de comandos |
-| `crear_datos_pruebas.py` | `modeling/neural_network/` | Genera datos sintéticos para probar el código |
-| `preparar_datos_taco.py` | `modeling/neural_network/` | Arma el archivo de datos a partir de TACO (etiquetas provisionales) |
+| `preparar_datos_tacos.py` | `modeling/neural_network/` | Arma el archivo de datos a partir de TACO (etiquetas provisionales) |
 | `predecir.py` | `modeling/neural_network/` | Predice la dificultad de un prompt nuevo con el modelo entrenado |
 | `labeled_prompts.csv` | `modeling/data/processed/` | Datos con etiquetas (prompt, label, dificultad_taco) |
 | `emb_jina.npy` | `modeling/data/processed/` | Embeddings guardados |
-| `modelo.pt`, `scaler.joblib`, `caracteristicas.json`, `historial.csv` | `modeling/results/` (una carpeta por corrida) | Resultados del entrenamiento |
+| `modelo.pt`, `scaler.joblib`, `caracteristicas.json`, `historial.csv` | `modeling/neural_network/resultados_red/results/n6000/` y `modeling/results/` | Artefactos de corridas; la API usa n6000 |
 
 ## 6. Entorno de trabajo
 
@@ -117,7 +118,7 @@ python neural_network\network.py entrenar
 Con TACO como fuente de datos (etiquetas provisionales):
 
 ```
-python neural_network\preparar_datos_taco.py --descargar --max-ejemplos 6000
+python neural_network\preparar_datos_tacos.py --descargar --max-ejemplos 6000
 python neural_network\network.py embeddings
 python neural_network\network.py entrenar
 ```
@@ -125,16 +126,10 @@ python neural_network\network.py entrenar
 Para predecir la dificultad de un prompt nuevo con el modelo entrenado:
 
 ```
-python neural_network\predecir.py --modelo results/n6000 --texto "Given an array of n integers, ..."
+python neural_network\predecir.py --modelo neural_network/resultados_red/results/n6000 --texto "Given an array of n integers, ..."
 ```
 
-Con datos de prueba:
-
-```
-python neural_network\crear_datos_pruebas.py --n 200 --salida data/processed/prueba_jina
-python neural_network\network.py embeddings --datos data/processed/prueba_jina/labeled_prompts.csv --emb data/processed/prueba_jina/emb_jina.npy
-python neural_network\network.py entrenar --datos data/processed/prueba_jina/labeled_prompts.csv --emb data/processed/prueba_jina/emb_jina.npy --salida results/prueba_jina
-```
+El generador sintético mencionado en experimentos históricos no está disponible en este checkout; no se incluyen comandos para regenerar esos datos.
 
 Si las columnas del archivo real no se llaman `prompt` y `label`, se indican con `--col-prompt` y `--col-etiqueta`.
 

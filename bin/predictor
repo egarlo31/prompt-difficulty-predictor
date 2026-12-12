@@ -11,7 +11,7 @@ export PDP_PORT="$PORT" COMPOSE_PROJECT_NAME="$PROJECT"
 
 usage() {
     cat <<'EOF'
-Usage: predictor [start|stop|restart|update|status|logs|--help]
+Usage: predictor [start|stop|restart|update|status|logs|uninstall [--purge]|--help]
 
 start (default)  Clone or fast-forward, start, verify neural readiness, open browser
 update           Fetch, fast-forward, rebuild if changed, and start
@@ -19,6 +19,8 @@ stop             Stop this launcher's application; retain the Hugging Face cache
 restart          Stop and start this launcher's application
 status           Show this launcher's containers
 logs             Follow this launcher's logs
+uninstall        Remove managed containers and the installed command; keep data
+uninstall --purge  Also remove the clean managed checkout, cache and unused image
 
 Environment: PDP_REPO_DIR, PDP_REPO_URL, PDP_PORT (default 8001),
 PDP_DECISION_POLICY (argmax or threshold), PDP_READY_TIMEOUT (seconds),
@@ -38,6 +40,20 @@ check_checkout() {
     [ -d "$REPO_DIR/.git" ] || fail "Managed checkout not found: $REPO_DIR. Run predictor start first."
     [ -f "$REPO_DIR/compose.yaml" ] || fail "No compose.yaml in $REPO_DIR. Update or install a compatible version."
 }
+check_project_ownership() {
+    expected_dir=$(CDPATH= cd -- "$REPO_DIR" && pwd -P)
+    for container in $(docker ps -aq --filter "label=com.docker.compose.project=$PROJECT"); do
+        name=$(docker inspect -f '{{.Name}}' "$container")
+        working_dir=$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}' "$container")
+        # A plain docker run can inherit partial Compose labels from the image.
+        # Compose does not manage it; shared volumes are checked separately.
+        case "$working_dir" in ''|'<no value>')
+            [ "$name" != "/$PROJECT-app-1" ] || fail "Docker container $name is not owned by this checkout."
+            continue ;;
+        esac
+        [ "$name" = "/$PROJECT-app-1" ] && [ "$working_dir" = "$expected_dir" ] || fail "Docker project $PROJECT is also used by an unrelated container ($name). Choose a distinct PDP_COMPOSE_PROJECT."
+    done
+}
 update_repo() {
     need git
     printf '[OK] Git available\n'
@@ -45,6 +61,7 @@ update_repo() {
         mkdir -p "$(dirname "$REPO_DIR")"
         printf 'Cloning repository...\n'
         git clone "$REPO_URL" "$REPO_DIR" || fail 'Repository clone failed.'
+        printf '%s\n' "$PROJECT" > "$REPO_DIR/.git/pdp-managed-project"
     else
         [ -d "$REPO_DIR/.git" ] || fail "Directory exists but is not a Git checkout: $REPO_DIR"
         remote=$(git -C "$REPO_DIR" remote get-url origin) || fail 'Managed checkout has no origin remote.'
@@ -58,8 +75,66 @@ update_repo() {
     check_checkout
     printf '[OK] Repository ready\n'
 }
+uninstall_app() {
+    purge=$1
+    check_checkout
+    check_project_ownership
+    need git
+    marker="$REPO_DIR/.git/pdp-managed-project"
+    [ ! -L "$REPO_DIR" ] && [ -f "$marker" ] && [ ! -L "$marker" ] || fail 'This checkout has no trusted launcher ownership marker. Refusing to uninstall its resources.'
+    [ "$(cat "$marker")" = "$PROJECT" ] || fail 'Checkout belongs to a different launcher project.'
+    cli=$(command -v "$0" 2>/dev/null || printf '%s' "$0")
+    [ -f "$cli" ] && [ ! -L "$cli" ] && grep -q '^# PDP_INSTALLED_LAUNCHER$' "$cli" || fail 'Run uninstall from an installed launcher, not from the source checkout. Rerun install.sh to update an older launcher.'
+    if [ "$purge" = yes ]; then
+        root=$(CDPATH= cd -- "$REPO_DIR" && pwd -P)
+        home=$(CDPATH= cd -- "$HOME" && pwd -P)
+        here=$(pwd -P)
+        case "$root" in /|"$home") fail 'Refusing to remove this directory.' ;; esac
+        case "$here/" in "$root/"*) fail 'Leave the managed checkout before purging it.' ;; esac
+        case "$cli" in "$root/"*) fail 'The installed launcher is inside the managed checkout.' ;; esac
+        [ -z "$(git -C "$REPO_DIR" status --porcelain --untracked-files=normal --ignored=matching)" ] || fail 'Managed checkout contains modified, untracked or ignored files; preserve them before purging.'
+        # Never remove a cache volume currently used by a container from another project.
+        for volume in $(docker volume ls -q --filter "label=com.docker.compose.project=$PROJECT"); do
+            for container in $(docker ps -aq --filter "volume=$volume"); do
+                owner=$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project" }}' "$container")
+                name=$(docker inspect -f '{{.Name}}' "$container")
+                [ "$owner" = "$PROJECT" ] && [ "$name" = "/$PROJECT-app-1" ] || fail "Volume $volume is used by an unrelated container; purge cancelled."
+            done
+        done
+        printf 'Permanently remove managed checkout %s and project cache volumes? Type yes to continue: ' "$root"
+        IFS= read -r answer || fail 'Confirmation not received; nothing removed.'
+        [ "$answer" = yes ] || fail 'Purge cancelled; nothing removed.'
+    fi
+    compose down || fail 'Could not remove managed containers.'
+    printf '[OK] Managed containers removed.\n'
+    if [ "$purge" = yes ]; then
+        compose down --volumes || fail 'Could not remove project volumes.'
+        for volume in $(docker volume ls -q --filter "label=com.docker.compose.project=$PROJECT"); do
+            fail "Project volume $volume remains; checkout and launcher preserved."
+        done
+        image="$PROJECT-app"
+        if [ -n "$(docker ps -aq --filter "ancestor=$image")" ]; then
+            printf '[INFO] Image %s retained because a container uses it.\n' "$image"
+        elif docker image inspect "$image" >/dev/null 2>&1; then
+            docker image rm "$image" || fail 'Could not remove the project image.'
+        fi
+        rm -rf -- "$root"
+        printf '[OK] Managed checkout and project cache removed.\n'
+    else
+        printf '[OK] Managed checkout, model artifacts, image and cache preserved.\n'
+    fi
+    if [ -w "$(dirname "$cli")" ]; then
+        rm -- "$cli"
+    else
+        need sudo
+        printf 'Administrator access is required to remove %s.\n' "$cli"
+        sudo rm -- "$cli"
+    fi
+    printf '[OK] Installed launcher removed: %s\n' "$cli"
+}
 start_app() {
     update_repo
+    check_project_ownership
     # A revision label also catches an interrupted or failed previous build.
     PDP_SOURCE_REVISION=$(git -C "$REPO_DIR" rev-parse HEAD)
     export PDP_SOURCE_REVISION
@@ -107,9 +182,14 @@ open_browser() {
     esac
 }
 
-[ "$#" -le 1 ] || { usage >&2; exit 2; }
+[ "$#" -le 2 ] || { usage >&2; exit 2; }
 command_name=${1:-start}
-case "$command_name" in -h|--help|help) usage; exit 0 ;; start|stop|restart|update|status|logs) ;; *) usage >&2; exit 2 ;; esac
+case "$command_name" in -h|--help|help) [ "$#" -eq 1 ] || exit 2; usage; exit 0 ;; start|stop|restart|update|status|logs|uninstall) ;; *) usage >&2; exit 2 ;; esac
+purge=no
+if [ "$#" -eq 2 ]; then
+    [ "$command_name" = uninstall ] && [ "$2" = --purge ] || { usage >&2; exit 2; }
+    purge=yes
+fi
 case "$PORT" in ''|*[!0-9]*) fail 'PDP_PORT must be a port number from 1 to 65535.' ;; esac
 [ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ] || fail 'PDP_PORT must be a port number from 1 to 65535.'
 case "$READY_TIMEOUT" in ''|*[!0-9]*) fail 'PDP_READY_TIMEOUT must be a positive number of seconds.' ;; esac
@@ -118,8 +198,9 @@ printf 'Prompt Difficulty Predictor\n\n'
 check_docker
 case "$command_name" in
     start|update) need curl; start_app; [ "$command_name" != start ] || open_browser ;;
-    restart) need curl; check_checkout; compose stop; start_app; open_browser ;;
-    stop) check_checkout; compose stop; printf '[OK] Application stopped; model cache retained.\n' ;;
+    restart) need curl; check_checkout; check_project_ownership; compose stop; start_app; open_browser ;;
+    stop) check_checkout; check_project_ownership; compose stop; printf '[OK] Application stopped; model cache retained.\n' ;;
     status) check_checkout; compose ps --all ;;
     logs) check_checkout; compose logs -f ;;
+    uninstall) uninstall_app "$purge" ;;
 esac

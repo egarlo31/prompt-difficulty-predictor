@@ -1,7 +1,9 @@
+> Historical project or experimental snapshot. Current implementation and deployment are described in the [technical manual](../technical/01_technical_manual.md); reported past results are not proof of current performance.
+
 # Task status
 
 Status is based on repository code and local artifacts reviewed on 2026-10-26,
-not on presumed completion of a branch or assignment. Existing task IDs are
+not on presumed completion of a branch or assignment. The table below is historical and is not the current status. Existing task IDs are
 retained for continuity. "Implemented" does not mean performance was validated.
 
 | ID | Task | Current status and evidence |
@@ -40,6 +42,4 @@ retained for continuity. "Implemented" does not mean performance was validated.
 - Connect the selected candidate list to the actual evaluated prompts.
 - Provide an isolated test runner; none exists in the current code tree.
 
-Only `tests/test_api_endpoints.py` is currently present as an automated test
-module. Its API checks do not validate data provenance, generation recovery,
-model quality or sandbox safety.
+The present checkout additionally contains neural and readiness tests. Tests do not validate data provenance, model quality or sandbox safety.
