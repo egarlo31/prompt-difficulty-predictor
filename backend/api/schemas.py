@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
 
@@ -28,6 +28,7 @@ class PredictionDetails(BaseModel):
 
 class PredictionResponse(BaseModel):
     """Esquema de respuesta con la clasificación de dificultad y métricas."""
+    predictor: Literal["heuristic", "neural"] = "heuristic"
     difficulty: str = Field(
         ...,
         description="Categoría de dificultad: Easy, Medium, Hard, Cannot Solve",
@@ -38,7 +39,7 @@ class PredictionResponse(BaseModel):
         ge=0.0,
         le=1.0,
     )
-    estimated_success_rate: float = Field(
+    estimated_success_rate: Optional[float] = Field(
         ...,
         description="Tasa de éxito esperada en porcentaje (0.0 - 100.0)",
         ge=0.0,
