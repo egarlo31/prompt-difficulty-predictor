@@ -1,17 +1,14 @@
+import logging
+import os
+
 from fastapi import APIRouter, HTTPException
 
-try:
-    from backend.api.schemas import (
-        PredictionDetails,
-        PredictionRequest,
-        PredictionResponse,
-    )
-except ImportError:
-    from api.schemas import (
-        PredictionDetails,
-        PredictionRequest,
-        PredictionResponse,
-    )
+from .neural import predict_neural
+from .schemas import (
+    PredictionDetails,
+    PredictionRequest,
+    PredictionResponse,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["prediction"])
 
@@ -28,18 +25,25 @@ def health_check():
 
 @router.post("/predict", response_model=PredictionResponse)
 def predict_difficulty(request: PredictionRequest):
-    """
-    Predice la dificultad de un prompt de programación para el modelo objetivo.
-
-    Sigue el contrato definido en T-06 con el predictor provisional (T-08),
-    previo a la integración del modelo Deep Learning final (T-24).
-    """
     prompt = request.prompt.strip()
     if not prompt:
         raise HTTPException(
             status_code=400,
             detail="El prompt de programación no puede estar vacío.",
         )
+
+    predictor = os.getenv("PDP_PREDICTOR", "heuristic")
+    if predictor == "neural":
+        try:
+            return predict_neural(prompt)
+        except Exception as exc:
+            logging.getLogger(__name__).exception("Error de inferencia")
+            raise HTTPException(
+                status_code=503,
+                detail="La red neuronal no está disponible. Revisa el registro del servidor.",
+            ) from exc
+    if predictor != "heuristic":
+        raise HTTPException(status_code=503, detail="PDP_PREDICTOR no válido.")
 
     text = prompt.lower()
     word_count = len(prompt.split())

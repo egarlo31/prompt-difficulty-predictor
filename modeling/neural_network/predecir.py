@@ -15,7 +15,10 @@ import joblib
 import numpy as np
 import torch
 
-from network import CLASES, DEVICE, RedDificultad, extraer_caracteristicas
+if __package__:
+    from .network import CLASES, DEVICE, RedDificultad, extraer_caracteristicas
+else:
+    from network import CLASES, DEVICE, RedDificultad, extraer_caracteristicas
 
 
 def cargar_modelo(carpeta):
@@ -32,7 +35,9 @@ def cargar_jina():
     from transformers import AutoModel
 
     jina = AutoModel.from_pretrained(
-        "jinaai/jina-embeddings-v2-base-code", trust_remote_code=True
+        "jinaai/jina-embeddings-v2-base-code", trust_remote_code=True,
+        revision="516f4baf13dec4ddddda8631e019b5737c8bc250",
+        code_revision="3baf9e3ac750e76e8edd3019170176884695fb94",
     ).to(DEVICE)
     jina.eval()
     return jina
