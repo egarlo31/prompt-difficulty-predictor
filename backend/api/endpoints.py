@@ -23,6 +23,21 @@ def health_check():
     }
 
 
+@router.get("/ready")
+def readiness_check():
+    """Verify the configured neural model, encoder and decision policy."""
+    if os.getenv("PDP_PREDICTOR", "heuristic") != "neural":
+        raise HTTPException(status_code=503, detail="Se requiere el predictor neuronal.")
+    try:
+        result = predict_neural("Write a function that returns the sum of two integers.")
+        if result.predictor != "neural":
+            raise RuntimeError("El predictor neuronal no está disponible")
+    except Exception as exc:
+        logging.getLogger(__name__).exception("Error de disponibilidad neuronal")
+        raise HTTPException(status_code=503, detail="La red neuronal no está disponible. Revisa el registro del servidor.") from exc
+    return {"status": "ready", "predictor": "neural"}
+
+
 @router.post("/predict", response_model=PredictionResponse)
 def predict_difficulty(request: PredictionRequest):
     prompt = request.prompt.strip()

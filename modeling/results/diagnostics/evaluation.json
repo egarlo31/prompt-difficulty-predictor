@@ -1,0 +1,953 @@
+{
+  "provenance": {
+    "dataset": "BAAI/TACO",
+    "revision": "d593ed0a2becbbc952230bb89be09189bf1056dc",
+    "split": "test",
+    "parquet_sha256": "5d99adc603500c05751aff9f61bed7bbd54a9ad5ea569d108b645346655aae44",
+    "selection": "first 4 non-empty rows per mapped class in file order",
+    "independence": "unknown; training rows unavailable",
+    "checkpoint_sha256": "772134c72fc01399fdb649ee1d767b6de0d7d9242869bc4774b501aab435bf9c",
+    "scaler_sha256": "dec4d7c2730a6b496ca281872467c2554a7a35b7c0cc76a5f5bf80338137ec2e",
+    "torch": "2.6.0+cpu"
+  },
+  "checkpoint_config": {
+    "dim_emb": 768,
+    "dim_num": 10
+  },
+  "checkpoint_classes": [
+    "Easy",
+    "Medium",
+    "Hard",
+    "Cannot Solve"
+  ],
+  "scaler_features": 10,
+  "scaler_mean": [
+    7.231264602286475,
+    5.538770719198953,
+    3.652641240301586,
+    2.3604761904761906,
+    0.4773809523809524,
+    3.461378950221198,
+    3.184726864383334,
+    0.0387078753511499,
+    0.08166666666666667,
+    0.0630952380952381
+  ],
+  "scaler_scale": [
+    0.5767470446306655,
+    0.5968133864507682,
+    0.5324563170828037,
+    1.4695511987078107,
+    0.6217967801683126,
+    0.9073776811013845,
+    2.73189940848747,
+    0.02769878738637826,
+    0.27385620720046594,
+    0.24313417905539605
+  ],
+  "dataset_label_counts": {
+    "Medium": 200,
+    "Cannot Solve": 200,
+    "Hard": 400,
+    "Easy": 200
+  },
+  "sample_metrics_descriptive_only": {
+    "class_order": [
+      "Easy",
+      "Medium",
+      "Hard",
+      "Cannot Solve"
+    ],
+    "classification_report": {
+      "Easy": {
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "Medium": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1-score": 0.4,
+        "support": 4.0
+      },
+      "Hard": {
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1-score": 0.2857142857142857,
+        "support": 4.0
+      },
+      "Cannot Solve": {
+        "precision": 0.42857142857142855,
+        "recall": 0.75,
+        "f1-score": 0.5454545454545454,
+        "support": 4.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.5904761904761905,
+        "recall": 0.5,
+        "f1-score": 0.47445887445887447,
+        "support": 16.0
+      },
+      "weighted avg": {
+        "precision": 0.5904761904761905,
+        "recall": 0.5,
+        "f1-score": 0.47445887445887447,
+        "support": 16.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        3
+      ]
+    ]
+  },
+  "records": [
+    {
+      "group": "taco_test_sample",
+      "row": 0,
+      "source_difficulty": "MEDIUM",
+      "label": "Medium",
+      "url": "https://codeforces.com/problemset/problem/630/H",
+      "prompt": "The city park of IT City contains n east to west paths and n north to south paths. Each east to west path crosses each north to south path, so there are n^2 intersections.\n\nThe city funded purchase of five benches. To make it seems that there are many benches it was decided to place them on as many paths as possible. Obviously this requirement is satisfied by the following scheme: each bench is placed on a cross of paths and each path contains not more than one bench.\n\nHelp the park administration count the number of ways to place the benches.\n\n\n-----Input-----\n\nThe only line of the input contains one integer n (5 ≤ n ≤ 100) — the number of east to west paths and north to south paths.\n\n\n-----Output-----\n\nOutput one integer — the number of ways to place the benches.\n\n\n-----Examples-----\nInput\n5\n\nOutput\n120",
+      "probabilities": {
+        "Easy": 0.3398727476596832,
+        "Medium": 0.28817757964134216,
+        "Hard": 0.3484029471874237,
+        "Cannot Solve": 0.02354666404426098
+      },
+      "predicted": "Hard",
+      "words": 149,
+      "characters": 816,
+      "numeric_features": {
+        "log_caracteres": 6.705638885498047,
+        "log_palabras": 5.0106353759765625,
+        "log_lineas": 3.178053855895996,
+        "n_ejemplos": 1.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 1.7917594909667969,
+        "log10_numero_maximo": 2.0827853679656982,
+        "proporcion_simbolos": 0.040441177785396576,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Hard",
+        "confidence": 0.3484031856060028
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 1,
+      "source_difficulty": "VERY_HARD",
+      "label": "Cannot Solve",
+      "url": "https://codeforces.com/problemset/problem/1428/F",
+      "prompt": "Zookeeper is buying a carton of fruit to feed his pet wabbit. The fruits are a sequence of apples and oranges, which is represented by a binary string $s_1s_2\\ldots s_n$ of length $n$. $1$ represents an apple and $0$ represents an orange.\n\nSince wabbit is allergic to eating oranges, Zookeeper would like to find the longest contiguous sequence of apples. Let $f(l,r)$ be the longest contiguous sequence of apples in the substring $s_{l}s_{l+1}\\ldots s_{r}$. \n\nHelp Zookeeper find $\\sum_{l=1}^{n} \\sum_{r=l}^{n} f(l,r)$, or the sum of $f$ across all substrings.\n\n\n-----Input-----\n\nThe first line contains a single integer $n$ $(1 \\leq n \\leq 5 \\cdot 10^5)$.\n\n The next line contains a binary string $s$ of length $n$ $(s_i \\in \\{0,1\\})$ \n\n\n-----Output-----\n\nPrint a single integer: $\\sum_{l=1}^{n} \\sum_{r=l}^{n} f(l,r)$. \n\n\n-----Examples-----\nInput\n4\n0110\n\nOutput\n12\n\nInput\n7\n1101001\n\nOutput\n30\n\nInput\n12\n011100011100\n\nOutput\n156\n\n\n\n-----Note-----\n\nIn the first test, there are ten substrings. The list of them (we let $[l,r]$ be the substring $s_l s_{l+1} \\ldots s_r$):  $[1,1]$: 0  $[1,2]$: 01  $[1,3]$: 011  $[1,4]$: 0110  $[2,2]$: 1  $[2,3]$: 11  $[2,4]$: 110  $[3,3]$: 1  $[3,4]$: 10  $[4,4]$: 0 \n\nThe lengths of the longest contiguous sequence of ones in each of these ten substrings are $0,1,2,2,1,2,2,1,1,0$ respectively. Hence, the answer is $0+1+2+2+1+2+2+1+1+0 = 12$.",
+      "probabilities": {
+        "Easy": 0.07782042026519775,
+        "Medium": 0.1982179433107376,
+        "Hard": 0.5149694085121155,
+        "Cannot Solve": 0.20899218320846558
+      },
+      "predicted": "Hard",
+      "words": 210,
+      "characters": 1379,
+      "numeric_features": {
+        "log_caracteres": 7.229838848114014,
+        "log_palabras": 5.351858139038086,
+        "log_lineas": 3.891820192337036,
+        "n_ejemplos": 1.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 4.317488193511963,
+        "log10_numero_maximo": 10.045323371887207,
+        "proporcion_simbolos": 0.08774474263191223,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Hard",
+        "confidence": 0.5149695873260498
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 2,
+      "source_difficulty": "HARD",
+      "label": "Hard",
+      "url": "https://codeforces.com/problemset/problem/789/E",
+      "prompt": "Sasha and Kolya decided to get drunk with Coke, again. This time they have k types of Coke. i-th type is characterised by its carbon dioxide concentration <image>. Today, on the party in honour of Sergiy of Vancouver they decided to prepare a glass of Coke with carbon dioxide concentration <image>. The drink should also be tasty, so the glass can contain only integer number of liters of each Coke type (some types can be not presented in the glass). Also, they want to minimize the total volume of Coke in the glass.\n\nCarbon dioxide concentration is defined as the volume of carbone dioxide in the Coke divided by the total volume of Coke. When you mix two Cokes, the volume of carbon dioxide sums up, and the total volume of Coke sums up as well.\n\nHelp them, find the minimal natural number of liters needed to create a glass with carbon dioxide concentration <image>. Assume that the friends have unlimited amount of each Coke type.\n\nInput\n\nThe first line contains two integers n, k (0 ≤ n ≤ 1000, 1 ≤ k ≤ 106) — carbon dioxide concentration the friends want and the number of Coke types.\n\nThe second line contains k integers a1, a2, ..., ak (0 ≤ ai ≤ 1000) — carbon dioxide concentration of each type of Coke. Some Coke types can have same concentration.\n\nOutput\n\nPrint the minimal natural number of liter needed to prepare a glass with carbon dioxide concentration <image>, or -1 if it is impossible.\n\nExamples\n\nInput\n\n400 4\n100 300 450 500\n\n\nOutput\n\n2\n\n\nInput\n\n50 2\n100 25\n\n\nOutput\n\n3\n\nNote\n\nIn the first sample case, we can achieve concentration <image> using one liter of Coke of types <image> and <image>: <image>.\n\nIn the second case, we can achieve concentration <image> using two liters of <image> type and one liter of <image> type: <image>.",
+      "probabilities": {
+        "Easy": 0.09931707382202148,
+        "Medium": 0.10030399262905121,
+        "Hard": 0.32275164127349854,
+        "Cannot Solve": 0.4776272177696228
+      },
+      "predicted": "Cannot Solve",
+      "words": 314,
+      "characters": 1756,
+      "numeric_features": {
+        "log_caracteres": 7.471363067626953,
+        "log_palabras": 5.752572536468506,
+        "log_lineas": 3.8066625595092773,
+        "n_ejemplos": 2.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 3.0910425186157227,
+        "log10_numero_maximo": 3.000434160232544,
+        "proporcion_simbolos": 0.0182232353836298,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.47762688994407654
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 3,
+      "source_difficulty": "MEDIUM_HARD",
+      "label": "Hard",
+      "url": "https://www.codechef.com/problems/CRDGAME2",
+      "prompt": "Read problem statements in [Hindi], [Bengali], [Mandarin Chinese], [Russian], and [Vietnamese] as well.\n\nChef is playing a card game with his friend Chefu. The rules of the game are as follows:\nThere are two piles of cards. One pile belongs to Chef and the other to Chefu. One pile may be empty.\nAt any moment, each card used in the game has a positive integer value. Whenever the value of a card becomes non-positive, it is removed from the game.\nThe game is played in rounds. In each round, each player simultaneously draws one card from the top of his pile.\nIf one player's pile is empty, this player cannot draw a card and therefore loses the game. (Note that it is impossible for both piles to be empty.)\nIf the values of the drawn cards are equal, each player simply places the card he drew to the bottom of his pile.\nOtherwise, the player whose card has the higher value wins this round. This player places the card he drew to the bottom of his pile. Then, the card his opponent drew is transferred to him and he places this card to the bottom of his pile (below the card he just drew) as well.\nWhenever a card is transferred from one player to the other, the value of that card decreases by $1$.\nWhen there is no transfer of cards between the players during $10^{100}$ consecutive rounds, each player calculates the sum of values of the cards that are currently in his pile. If one player has a higher sum, this player wins the game. Otherwise, the game ends in a draw.\n\nYou are given $N$ cards (numbered $1$ through $N$). For each valid $i$, the value of the $i$-th card is $C_{i}$. Your task is to distribute the cards between the players before the start of the game ― assign each card to one of the players. It is not necessary to distribute the cards equally between the players in any way. After you distribute the cards, each player arranges the cards in his pile in some order he chooses (not necessarily good for this player). Once the game starts, they may not rearrange their piles anymore.\n\nFind the number of distributions of cards such that it is impossible for the game to end in a draw, regardless of how the players form their starting piles. Since this number might be large, compute it modulo $1,000,000,007$. Two distributions of cards are different if there is an integer $i$ ($1 ≤ i ≤ N$) such that the $i$-th card belongs to Chef in one distribution and to Chefu in the other distribution.\n\n------  Input ------\nThe first line of the input contains a single integer $T$ denoting the number of test cases. The description of $T$ test cases follows.\nThe first line of each test case contains a single integer $N$.\nThe second line contains $N$ space-separated integers $C_{1}, C_{2}, \\ldots, C_{N}$.\n\n------  Output ------\nFor each test case, print a single line containing one integer ― the number of ways to distribute the cards between the players such that the game does not end in a draw, modulo $1,000,000,007$.\n\n------  Constraints ------\n$1 ≤ T ≤ 200$\n$1 ≤ N ≤ 10^{5}$\n$1 ≤ C_{i} ≤ 10^{9}$ for each valid $i$\nthe sum of $N$ over all test cases does not exceed $10^{6}$\n\n------  Subtasks ------\nSubtask #1 (5 points): $N ≤ 8$\n\nSubtask #2 (25 points): $N ≤ 200$\n\nSubtask #3 (70 points): original constraints\n\n----- Sample Input 1 ------ \n2\n\n2\n\n2 2\n\n4\n\n1 2 2 6\n----- Sample Output 1 ------ \n2\n\n16\n----- explanation 1 ------ \nExample case 1: We can only give both cards to Chef or both to Chefu. If we gave one of them to Chef and the other to Chefu, the game would end in a draw.\n\nExample case 2: One of the possible ways to avoid a draw is to give cards $1$ and $4$ to Chef and the rest to Chefu. Let's assume that Chef forms a pile with cards $[6,1]$ (from top to bottom); Chefu's pile is $[2,2]$. Then, the game proceeds like this:\n- In the first round, Chef draws the card with value $6$ and wins a card with value $2$ from Chefu, so his pile is $[1,6,1]$ and Chefu's pile is $[2]$ after this round. Note that the value of the card transferred from Chefu to Chef decreased to $1$.\n- In the second round, Chef draws a card with value $1$ and Chefu draws his card with value $2$, so Chefu wins the round. The value of the card that is transferred from Chef to Chefu decreases to $0$, so this card is removed from the game. After this round, Chef's pile is $[6,1]$ and Chefu's pile is $[2]$.\n- In the third round, Chef again draws the card with value $6$ and wins Chefu's last card. After this round, Chef's pile is $[1,6,1]$ and Chefu's pile is empty. Therefore, Chefu loses the game.",
+      "probabilities": {
+        "Easy": 0.050249017775058746,
+        "Medium": 0.09095712006092072,
+        "Hard": 0.2391616255044937,
+        "Cannot Solve": 0.6196321845054626
+      },
+      "predicted": "Cannot Solve",
+      "words": 843,
+      "characters": 4519,
+      "numeric_features": {
+        "log_caracteres": 8.416267395019531,
+        "log_palabras": 6.738152503967285,
+        "log_lineas": 4.077537536621094,
+        "n_ejemplos": 4.0,
+        "n_restricciones": 2.0,
+        "log_cantidad_numeros": 4.290459632873535,
+        "log10_numero_maximo": 2.3031959533691406,
+        "proporcion_simbolos": 0.033635761588811874,
+        "menciona_modulo": 1.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.6196327209472656
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 4,
+      "source_difficulty": "MEDIUM_HARD",
+      "label": "Hard",
+      "url": "https://www.codewars.com/kata/5509609d1dbf20a324000714",
+      "prompt": "I started this as a joke among friends, telling that converting numbers to other integer bases is for n00bs, while an actual coder at least converts numbers to more complex bases like [pi (or π or however you wish to spell it in your language)](http://en.wikipedia.org/wiki/Pi), so they dared me proving I was better.\n\nAnd I did it in few hours, discovering that what I started as a joke actually has [some math ground and application (particularly the conversion to base pi, it seems)](http://en.wikipedia.org/wiki/Non-integer_representation).\n\nThat said, now I am daring you to do the same, that is to build a function so that it takes a **number** (any number, you are warned!) and optionally the **number of decimals** (default: 0) and a **base** (default: pi), returning the proper conversion **as a string**:\n\n#Note\nIn Java there is no easy way with optional parameters so all three parameters will be given; the same in C# because, as of now, the used version is not known. \n\n```python\nconverter(13) #returns '103'\nconverter(13,3) #returns '103.010'\nconverter(-13,0,2) #returns '-1101'\n```\n\nI know most of the world uses a comma as a [decimal mark](http://en.wikipedia.org/wiki/Decimal_mark), but as English language and culture are *de facto* the Esperanto of us coders, we will stick to our common glorious traditions and uses, adopting the trivial dot (\".\") as decimal separator; if the absolute value of the result is <1, you have of course to put one (and only one) leading 0 before the decimal separator.\n\nFinally, you may assume that decimals if provided will always be >= 0 and that no test base will be smaller than 2 (because, you know, converting to base 1 is pretty lame) or greater than 36; as usual, for digits greater than 9 you can use uppercase alphabet letter, so your base of numeration is going to be: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.\n\nThat is my first 3-languages-kata, so I count on you all to give me extensive feedback, no matter how harsh it may sound, so to improve myself even further :)",
+      "probabilities": {
+        "Easy": 0.7079671025276184,
+        "Medium": 0.1235358864068985,
+        "Hard": 0.1352575719356537,
+        "Cannot Solve": 0.033239416778087616
+      },
+      "predicted": "Easy",
+      "words": 334,
+      "characters": 2028,
+      "numeric_features": {
+        "log_caracteres": 7.615298271179199,
+        "log_palabras": 5.8141303062438965,
+        "log_lineas": 3.044522523880005,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 3.0910425186157227,
+        "log10_numero_maximo": 8.091514587402344,
+        "proporcion_simbolos": 0.035996053367853165,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.7079668045043945
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 5,
+      "source_difficulty": "EASY",
+      "label": "Easy",
+      "url": "https://codeforces.com/problemset/problem/1713/C",
+      "prompt": "A $\\mathbf{0}$-indexed array $a$ of size $n$ is called good if for all valid indices $i$ ($0 \\le i \\le n-1$), $a_i + i$ is a perfect square$^\\dagger$.\n\nGiven an integer $n$. Find a permutation$^\\ddagger$ $p$ of $[0,1,2,\\ldots,n-1]$ that is good or determine that no such permutation exists.\n\n$^\\dagger$ An integer $x$ is said to be a perfect square if there exists an integer $y$ such that $x = y^2$.\n\n$^\\ddagger$ An array $b$ is a permutation of an array $a$ if $b$ consists of the elements of $a$ in arbitrary order. For example, $[4,2,3,4]$ is a permutation of $[3,2,4,4]$ while $[1,2,2]$ is not a permutation of $[1,2,3]$.\n\n\n-----Input-----\n\nThe first line contains a single integer $t$ ($1 \\le t \\le 10^4$) — the number of test cases.\n\nThe only line of each test case contains a single integer $n$ ($1 \\le n \\le 10^5$) — the length of the permutation $p$.\n\nIt is guaranteed that the sum of $n$ over all test cases does not exceed $10^5$.\n\n\n-----Output-----\n\nFor each test case, output $n$ distinct integers $p_0, p_1, \\dots, p_{n-1}$ ($0 \\le p_i \\le n-1$) — the permutation $p$ — if the answer exists, and $-1$ otherwise.\n\n\n-----Examples-----\n\nInput\n3\n3\n4\n7\nOutput\n1 0 2 \n0 3 2 1 \n1 0 2 6 5 4 3\n\n\n-----Note-----\n\nIn the first test case, we have $n=3$. The array $p = [1, 0, 2]$ is good since $1 + 0 = 1^2$, $0 + 1 = 1^2$, and $2 + 2 = 2^2$\n\nIn the second test case, we have $n=4$. The array $p = [0, 3, 2, 1]$ is good since $0 + 0 = 0^2$, $3 + 1 = 2^2$, $2+2 = 2^2$, and $1+3 = 2^2$.",
+      "probabilities": {
+        "Easy": 0.236693874001503,
+        "Medium": 0.17253224551677704,
+        "Hard": 0.28097161650657654,
+        "Cannot Solve": 0.30980223417282104
+      },
+      "predicted": "Cannot Solve",
+      "words": 290,
+      "characters": 1488,
+      "numeric_features": {
+        "log_caracteres": 7.3058600425720215,
+        "log_palabras": 5.673323154449463,
+        "log_lineas": 3.7376697063446045,
+        "n_ejemplos": 2.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 4.521788597106934,
+        "log10_numero_maximo": 1.0413926839828491,
+        "proporcion_simbolos": 0.07190860062837601,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.3098020851612091
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 6,
+      "source_difficulty": "MEDIUM",
+      "label": "Medium",
+      "url": null,
+      "prompt": "Ramesh and Suresh were in the same class and got home work from their mathematics teacher. The Homework consists of N strings and each string consists of only digits. The task which they need to perform is that they need to divide the string into 4 integers such that their sum is maximum.\n\nNote:\n\nEach integer should be ≤ 10^12 and should not contain any leading zeroes.\n\nAs we know that Suresh and Ramesh are weak in mathematics and also they don't want to be punished. So, they need your help for finding the answer.\nINPUT:\nFirst line contains an integer N denoting the number of strings. Next N lines contain N strings each consists of digits only.\nOUTPUT:\nFor each test case, Print the required answer if exists. Print \"unlucky\" otherwise.\n\nCONSTRAINTS:\n\n1 ≤ N ≤ 10^4\n1 ≤ size of each string ≤ 20\n\nSUBTASKS:\n\nsubtask 1 : 1 ≤ N ≤ 10^2 : ( 50 pts )\nsubtask 2 : 1 ≤ N ≤ 10^4 : ( 50 pts )\n\nSAMPLE INPUT\n3\n4251\n52310\n00006\n\nSAMPLE OUTPUT\n12\n56\nunlucky\n\nExplanation\n\nIn test case 1: 4 integers are 4,2,5,1. So maximum sum is 12.\nIn test case 2: 4 integers are 52,3,1,0. So maximum sum is 56.\nIn test case 3: None of division (0 , 0 , 0 , 06) , (0 , 00 , 0 , 6 ) is valid.",
+      "probabilities": {
+        "Easy": 0.28400054574012756,
+        "Medium": 0.3326381742954254,
+        "Hard": 0.29851093888282776,
+        "Cannot Solve": 0.08485034108161926
+      },
+      "predicted": "Medium",
+      "words": 236,
+      "characters": 1170,
+      "numeric_features": {
+        "log_caracteres": 7.065613269805908,
+        "log_palabras": 5.46806001663208,
+        "log_lineas": 3.6635615825653076,
+        "n_ejemplos": 2.0,
+        "n_restricciones": 1.0,
+        "log_cantidad_numeros": 3.8712010383605957,
+        "log10_numero_maximo": 4.718593120574951,
+        "proporcion_simbolos": 0.010256410576403141,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Medium",
+        "confidence": 0.3326384723186493
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 7,
+      "source_difficulty": "MEDIUM",
+      "label": "Medium",
+      "url": "https://www.hackerrank.com/challenges/newyear-game/problem",
+      "prompt": "It's New Year's Day, and Balsa and Koca are stuck inside watching the rain. They decide to invent a game, the rules for which are described below.\n\nGiven array $\\boldsymbol{a}$ containing $n$ integers, they take turns making a single move. Balsa always moves first, and both players are moving optimally (playing to win and making no mistakes).\n\nDuring each move, the current player chooses one element from $\\boldsymbol{a}$, adds it to their own score, and deletes the element from $\\boldsymbol{a}$; because the size of $\\boldsymbol{a}$ decreases by $\\mbox{1}$ after each move, $\\boldsymbol{a}$'s size will be $\\mbox{0}$ after $n$ moves and the game ends (as all elements were deleted from $\\boldsymbol{a}$). We refer to Balsa's score as $S_{b}$ and Koca's score as $S_{k}$. Koca wins the game if |$S_{b}$-$S_{k}$| is divisible by $3$; otherwise Balsa wins. \n\nGiven $\\boldsymbol{a}$, determine the winner.\n\nNote: $S_b+S_k=a_0+a_1+...+a_{n-2}+a_{n-1}$.\n\nInput Format\n\nThe first line contains an integer, $\\mathbf{T}$, denoting the number of test cases. \n\nEach test case is comprised of two lines; the first line has an integer $n$, and the second line has $n$ space-separated integers $a_0,a_1,\\ldots,a_{n-2},a_{n-1}$ describing array $\\boldsymbol{a}$.\n\nConstraints\n\n$1\\leq T\\leq100$\n\n$1\\leq a_i\\leq2000$\n\n$1\\leq n\\leq2000$\n\nSubtasks\n\nFor $50\\%$ score: $1\\leq n\\leq200$\n\nFor $\\textbf{100\\%}$ score: $1\\leq n\\leq2000$\n\nOutput Format\n\nFor each test case, print the winner's name on a single line; if Balsa wins print Balsa, otherwise print Koca.\n\nSample Input\n2 \n3\n7 6 18\n1\n3\n\nSample Output\nBalsa\nKoca\n\nExplanation\n\nTest Case 1\n\nArray $a=\\{7,6,18\\}$. The possible play scenarios are:\n\n$S_b=13$, $S_k=18$, $|S_b-S_k|=5$, and $5\\%3\\neq0$.\n\n$S_b=24$, $S_k=7$, $|S_b-S_k|=17$, and $17\\%3\\neq0$.\n\n$S_b=25$, $S_k=6$, $|S_{b}$-$S_k|=19$, and $19\\%3\\neq0$.\n\nIn this case, it doesn't matter what Balsa chooses because the difference between their scores isn't divisible by $3$. Thus, Balsa wins.\n\nTest Case 2\n\nArray $a=\\{3\\}$. Balsa must choose that element, the first move ends the game. \n\n$S_b=3$, $S_k=0$, $|S_b-S_k|=3$, and $3\\%3=0$. Thus, Koca wins.",
+      "probabilities": {
+        "Easy": 0.38445526361465454,
+        "Medium": 0.2410465031862259,
+        "Hard": 0.3387937843799591,
+        "Cannot Solve": 0.035704486072063446
+      },
+      "predicted": "Easy",
+      "words": 309,
+      "characters": 2143,
+      "numeric_features": {
+        "log_caracteres": 7.67042875289917,
+        "log_palabras": 5.736572265625,
+        "log_lineas": 4.174387454986572,
+        "n_ejemplos": 2.0,
+        "n_restricciones": 1.0,
+        "log_cantidad_numeros": 4.127134323120117,
+        "log10_numero_maximo": 3.3012471199035645,
+        "proporcion_simbolos": 0.04526364803314209,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.384455144405365
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 8,
+      "source_difficulty": "HARD",
+      "label": "Hard",
+      "url": "https://codeforces.com/problemset/problem/1494/C",
+      "prompt": "You are playing a game similar to Sokoban on an infinite number line. The game is discrete, so you only consider integer positions on the line.\n\nYou start on a position $0$. There are $n$ boxes, the $i$-th box is on a position $a_i$. All positions of the boxes are distinct. There are also $m$ special positions, the $j$-th position is $b_j$. All the special positions are also distinct.\n\nIn one move you can go one position to the left or to the right. If there is a box in the direction of your move, then you push the box to the next position in that direction. If the next position is taken by another box, then that box is also pushed to the next position, and so on. You can't go through the boxes. You can't pull the boxes towards you.\n\nYou are allowed to perform any number of moves (possibly, zero). Your goal is to place as many boxes on special positions as possible. Note that some boxes can be initially placed on special positions.\n\n\n-----Input-----\n\nThe first line contains a single integer $t$ ($1 \\le t \\le 1000$) — the number of testcases.\n\nThen descriptions of $t$ testcases follow.\n\nThe first line of each testcase contains two integers $n$ and $m$ ($1 \\le n, m \\le 2 \\cdot 10^5$) — the number of boxes and the number of special positions, respectively.\n\nThe second line of each testcase contains $n$ distinct integers in the increasing order $a_1, a_2, \\dots, a_n$ ($-10^9 \\le a_1 < a_2 < \\dots < a_n \\le 10^9$; $a_i \\neq 0$) — the initial positions of the boxes.\n\nThe third line of each testcase contains $m$ distinct integers in the increasing order $b_1, b_2, \\dots, b_m$ ($-10^9 \\le b_1 < b_2 < \\dots < b_m \\le 10^9$; $b_i \\neq 0$) — the special positions.\n\nThe sum of $n$ over all testcases doesn't exceed $2 \\cdot 10^5$. The sum of $m$ over all testcases doesn't exceed $2 \\cdot 10^5$.\n\n\n-----Output-----\n\nFor each testcase print a single integer — the maximum number of boxes that can be placed on special positions.\n\n\n-----Examples-----\n\nInput\n5\n5 6\n-1 1 5 11 15\n-4 -3 -2 6 7 15\n2 2\n-1 1\n-1000000000 1000000000\n2 2\n-1000000000 1000000000\n-1 1\n3 5\n-1 1 2\n-2 -1 1 2 5\n2 1\n1 2\n10\nOutput\n4\n2\n0\n3\n1\n\n\n-----Note-----\n\nIn the first testcase you can go $5$ to the right: the box on position $1$ gets pushed to position $6$ and the box on position $5$ gets pushed to position $7$. Then you can go $6$ to the left to end up on position $-1$ and push a box to $-2$. At the end, the boxes are on positions $[-2, 6, 7, 11, 15]$, respectively. Among them positions $[-2, 6, 7, 15]$ are special, thus, the answer is $4$.\n\nIn the second testcase you can push the box from $-1$ to $-10^9$, then the box from $1$ to $10^9$ and obtain the answer $2$.\n\nThe third testcase showcases that you are not allowed to pull the boxes, thus, you can't bring them closer to special positions.\n\nIn the fourth testcase all the boxes are already on special positions, so you can do nothing and still obtain the answer $3$.\n\nIn the fifth testcase there are fewer special positions than boxes. You can move either $8$ or $9$ to the right to have some box on position $10$.",
+      "probabilities": {
+        "Easy": 0.23409155011177063,
+        "Medium": 0.1518615335226059,
+        "Hard": 0.33394932746887207,
+        "Cannot Solve": 0.2800976037979126
+      },
+      "predicted": "Hard",
+      "words": 582,
+      "characters": 3065,
+      "numeric_features": {
+        "log_caracteres": 8.028128623962402,
+        "log_palabras": 6.368186950683594,
+        "log_lineas": 4.219507694244385,
+        "n_ejemplos": 1.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 4.672828674316406,
+        "log10_numero_maximo": 9.0,
+        "proporcion_simbolos": 0.029363784939050674,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Hard",
+        "confidence": 0.33394941687583923
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 10,
+      "source_difficulty": "VERY_HARD",
+      "label": "Cannot Solve",
+      "url": "https://codeforces.com/problemset/problem/1539/E",
+      "prompt": "The Alice's computer is broken, so she can't play her favorite card game now. To help Alice, Bob wants to answer n her questions. \n\nInitially, Bob holds one card with number 0 in the left hand and one in the right hand. In the i-th question, Alice asks Bob to replace a card in the left or right hand with a card with number k_i (Bob chooses which of two cards he changes, Bob must replace exactly one card).\n\nAfter this action, Alice wants the numbers on the left and right cards to belong to given segments (segments for left and right cards can be different). Formally, let the number on the left card be x, and on the right card be y. Then after the i-th swap the following conditions must be satisfied: a_{l, i} ≤ x ≤ b_{l, i}, and a_{r, i} ≤ y ≤ b_{r,i}.\n\nPlease determine if Bob can answer all requests. If it is possible, find a way to do it.\n\nInput\n\nThe first line contains two integers n and m (2 ≤ n ≤ 100 000, 2 ≤ m ≤ 10^9) — the number of questions and the maximum possible value on the card.\n\nThen n queries are described. Every description contains 3 lines.\n\nThe first line of the description of the i-th query contains a single integer k_i (0 ≤ k_i ≤ m) — the number on a new card.\n\nThe second line of the description of the i-th query contains two integers a_{l, i} and b_{l, i} (0 ≤ a_{l, i} ≤ b_{l, i} ≤ m) — the minimum and maximum values of the card at the left hand after the replacement.\n\nThe third line of the description of the i-th query contains two integers a_{r, i} and b_{r,i} (0 ≤ a_{r, i} ≤ b_{r,i} ≤ m) — the minimum and maximum values of the card at the right hand after the replacement.\n\nOutput\n\nAt the first line, print \"Yes\", if Bob can answer all queries, and \"No\" otherwise.\n\nIf Bob can answer all n queries, then at the second line print n numbers: a way to satisfy all requirements. If in i-th query Bob needs to replace the card in the left hand, print 0, otherwise print 1. If there are multiple answers, print any.\n\nExamples\n\nInput\n\n\n2 10\n3\n0 3\n0 2\n2\n0 4\n0 2\n\n\nOutput\n\n\nYes\n0 1 \n\nInput\n\n\n2 10\n3\n0 3\n0 2\n2\n3 4\n0 1\n\n\nOutput\n\n\nNo\n\nInput\n\n\n5 10\n3\n0 3\n0 3\n7\n4 7\n1 3\n2\n2 3\n3 7\n8\n1 8\n1 8\n6\n1 6\n7 10\n\n\nOutput\n\n\nYes\n1 0 0 1 0",
+      "probabilities": {
+        "Easy": 0.058577265590429306,
+        "Medium": 0.07840655744075775,
+        "Hard": 0.3015825152397156,
+        "Cannot Solve": 0.5614336133003235
+      },
+      "predicted": "Cannot Solve",
+      "words": 452,
+      "characters": 2160,
+      "numeric_features": {
+        "log_caracteres": 7.67832612991333,
+        "log_palabras": 6.115891933441162,
+        "log_lineas": 4.499809741973877,
+        "n_ejemplos": 1.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 4.276666164398193,
+        "log10_numero_maximo": 2.004321336746216,
+        "proporcion_simbolos": 0.019907407462596893,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 1.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.561433732509613
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 11,
+      "source_difficulty": "EASY",
+      "label": "Easy",
+      "url": null,
+      "prompt": "Kevin has a string S consisting of N lowercase English letters.  \n\nKevin wants to split it into 4 pairwise different non-empty parts.  For example, string \"happynewyear\" can be splitted into \"happy\", \"new\", \"ye\" and \"ar\". He can't delete any characters or change the order of the characters.\n\nHelp Kevin and find if there exist at least one possible spliting.\n\nInput format:\n\nThe first line of input will contain an integer T, denoting the number of test cases. Each of the next T lines contains a string S.\n\nOutput format:\n\nFor every test case output \"YES\" if it is possible to split the string and \"NO\" otherwise.\n\nConstraints:\n1 ≤ T ≤ 100\n1 ≤ N ≤ 1000\nN ≤ 20 in test data worth 40% of all points\n\nSAMPLE INPUT\n2\nababca\naaabb\n\nSAMPLE OUTPUT\nYES\nNO",
+      "probabilities": {
+        "Easy": 0.6997358202934265,
+        "Medium": 0.21471205353736877,
+        "Hard": 0.07688895612955093,
+        "Cannot Solve": 0.00866315420717001
+      },
+      "predicted": "Easy",
+      "words": 137,
+      "characters": 749,
+      "numeric_features": {
+        "log_caracteres": 6.620073318481445,
+        "log_palabras": 4.927253723144531,
+        "log_lineas": 3.332204580307007,
+        "n_ejemplos": 3.0,
+        "n_restricciones": 1.0,
+        "log_cantidad_numeros": 2.1972246170043945,
+        "log10_numero_maximo": 3.000434160232544,
+        "proporcion_simbolos": 0.0026702270843088627,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.6997358202934265
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 12,
+      "source_difficulty": "MEDIUM",
+      "label": "Medium",
+      "url": "https://www.hackerrank.com/challenges/ichigo-and-revenge/problem",
+      "prompt": "Grimmjow is not dead. He comes back to take revenge from Ichigo. This time, Grimmjow has a new release which gives a difficult mathematical question which is as follows. Given an odd prime number P, a non-negative integer K less than P, and positive integers U,V , find the number of ways of choosing a subset of (V * P) distinct numbers from the set {1, 2, 3, ..., (U * P)}, such that, the sum of these (V * P) numbers, when divided by P, leaves remainder K.  \n\nBecause his zanpakutou is useless here, Ichigo cannot do anything except to solve it. So, he asks you to solve it for him, so that, he can beat Grimmjow and rescue Orihime yet again. Since the answer can be large, output the number modulo (10^{9}+7).  \n\nInput Format\n\nLine 1: T  where T is the number of test cases. \n\nLines 2 to T+1: U V K P \n\nU, V, K, P - As defined above.  \n\nOutput Format\n\nA single integer on each line that denotes the number of ways to choose the subsets modulo (10^{9}+7).  \n\nConstraints\n\n1 ≤ T ≤ 5000 \n\n1 ≤ V ≤ U \n\n( U * P ) ≤ 100000  \n\nSample Input\n\n4\n1 1 0 5\n2 1 0 3\n2 1 1 3\n2 1 2 3\n\nSample Output\n\n1\n8\n6\n6\n\nExplanation\n\nIn the first test case, we have to choose 5 numbers from {1, 2, 3, 4, 5} whose sum is divisible by 5. Only way to do this is to choose the set itself.\n\nIn the next three test cases, we have to choose 3 numbers from {1, 2, 3, 4, 5, 6}. There are 20 possible selections overall.  \n\nThe selections {1, 2, 3}, {1, 2, 6}, {1, 3, 5}, {1, 5, 6}, {2, 3, 4}, {2, 4, 6}, {3, 4, 5}, {4, 5, 6} are such that the sum of the chosen numbers leave remainder 0 when divided by 3.  \n\nThe selections {1, 2, 4}, {1, 3, 6}, {1, 4, 5}, {2, 3, 5}, {2, 5, 6}, {3, 4, 6} are such that the sum of the chosen numbers leave remainder 1 when divided by 3.  \n\nThe selections {1, 2, 5}, {1, 3, 4}, {1, 4, 6}, {2, 3, 6}, {2, 4, 5}, {3, 5, 6} are such that the sum of the chosen numbers leave remainder 2 when divided by 3.",
+      "probabilities": {
+        "Easy": 0.0718928650021553,
+        "Medium": 0.13311168551445007,
+        "Hard": 0.26186326146125793,
+        "Cannot Solve": 0.5331321358680725
+      },
+      "predicted": "Cannot Solve",
+      "words": 400,
+      "characters": 1900,
+      "numeric_features": {
+        "log_caracteres": 7.550135135650635,
+        "log_palabras": 5.993961334228516,
+        "log_lineas": 3.931825637817383,
+        "n_ejemplos": 2.0,
+        "n_restricciones": 1.0,
+        "log_cantidad_numeros": 4.779123306274414,
+        "log10_numero_maximo": 5.000004291534424,
+        "proporcion_simbolos": 0.03842105343937874,
+        "menciona_modulo": 1.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.5331318974494934
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 18,
+      "source_difficulty": "VERY_HARD",
+      "label": "Cannot Solve",
+      "url": "https://codeforces.com/problemset/problem/995/D",
+      "prompt": "Allen and Bessie are playing a simple number game. They both know a function $f: \\{0, 1\\}^n \\to \\mathbb{R}$, i. e. the function takes $n$ binary arguments and returns a real value. At the start of the game, the variables $x_1, x_2, \\dots, x_n$ are all set to $-1$. Each round, with equal probability, one of Allen or Bessie gets to make a move. A move consists of picking an $i$ such that $x_i = -1$ and either setting $x_i \\to 0$ or $x_i \\to 1$.\n\nAfter $n$ rounds all variables are set, and the game value resolves to $f(x_1, x_2, \\dots, x_n)$. Allen wants to maximize the game value, and Bessie wants to minimize it.\n\nYour goal is to help Allen and Bessie find the expected game value! They will play $r+1$ times though, so between each game, exactly one value of $f$ changes. In other words, between rounds $i$ and $i+1$ for $1 \\le i \\le r$, $f(z_1, \\dots, z_n) \\to g_i$ for some $(z_1, \\dots, z_n) \\in \\{0, 1\\}^n$. You are to find the expected game value in the beginning and after each change.\n\n\n-----Input-----\n\nThe first line contains two integers $n$ and $r$ ($1 \\le n \\le 18$, $0 \\le r \\le 2^{18}$).\n\nThe next line contains $2^n$ integers $c_0, c_1, \\dots, c_{2^n-1}$ ($0 \\le c_i \\le 10^9$), denoting the initial values of $f$. More specifically, $f(x_0, x_1, \\dots, x_{n-1}) = c_x$, if $x = \\overline{x_{n-1} \\ldots x_0}$ in binary.\n\nEach of the next $r$ lines contains two integers $z$ and $g$ ($0 \\le z \\le 2^n - 1$, $0 \\le g \\le 10^9$). If $z = \\overline{z_{n-1} \\dots z_0}$ in binary, then this means to set $f(z_0, \\dots, z_{n-1}) \\to g$.\n\n\n-----Output-----\n\nPrint $r+1$ lines, the $i$-th of which denotes the value of the game $f$ during the $i$-th round. Your answer must have absolute or relative error within $10^{-6}$.\n\nFormally, let your answer be $a$, and the jury's answer be $b$. Your answer is considered correct if $\\frac{|a - b|}{\\max{(1, |b|)}} \\le 10^{-6}$.\n\n\n-----Examples-----\nInput\n2 2\n0 1 2 3\n2 5\n0 4\n\nOutput\n1.500000\n2.250000\n3.250000\n\nInput\n1 0\n2 3\n\nOutput\n2.500000\n\nInput\n2 0\n1 1 1 1\n\nOutput\n1.000000\n\n\n\n-----Note-----\n\nConsider the second test case. If Allen goes first, he will set $x_1 \\to 1$, so the final value will be $3$. If Bessie goes first, then she will set $x_1 \\to 0$ so the final value will be $2$. Thus the answer is $2.5$.\n\nIn the third test case, the game value will always be $1$ regardless of Allen and Bessie's play.",
+      "probabilities": {
+        "Easy": 0.10449869930744171,
+        "Medium": 0.10216382890939713,
+        "Hard": 0.3374394476413727,
+        "Cannot Solve": 0.4558979868888855
+      },
+      "predicted": "Cannot Solve",
+      "words": 435,
+      "characters": 2372,
+      "numeric_features": {
+        "log_caracteres": 7.771910190582275,
+        "log_palabras": 6.077642440795898,
+        "log_lineas": 4.043051242828369,
+        "n_ejemplos": 1.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 4.510859489440918,
+        "log10_numero_maximo": 5.698970794677734,
+        "proporcion_simbolos": 0.05227655917406082,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.4558977484703064
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 19,
+      "source_difficulty": "EASY",
+      "label": "Easy",
+      "url": "https://www.codewars.com/kata/580a4734d6df748060000045",
+      "prompt": "Complete the method which accepts an array of integers, and returns one of the following:\n\n* `\"yes, ascending\"` - if the numbers in the array are sorted in an ascending order\n* `\"yes, descending\"` - if the numbers in the array are sorted in a descending order\n* `\"no\"` - otherwise\n\n\nYou can assume the array will always be valid, and there will always be one correct answer.",
+      "probabilities": {
+        "Easy": 0.9943392872810364,
+        "Medium": 0.004037880338728428,
+        "Hard": 0.0016227714950218797,
+        "Cannot Solve": 1.2948081007380097e-07
+      },
+      "predicted": "Easy",
+      "words": 68,
+      "characters": 374,
+      "numeric_features": {
+        "log_caracteres": 5.926926136016846,
+        "log_palabras": 4.234106540679932,
+        "log_lineas": 2.1972246170043945,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.01604278013110161,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.9943392872810364
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 24,
+      "source_difficulty": "EASY",
+      "label": "Easy",
+      "url": "https://www.hackerrank.com/challenges/swap-case/problem",
+      "prompt": "You are given a string and your task is to swap cases. In other words, convert all lowercase letters to uppercase letters and vice versa.\n\nFor Example:\n\nWww.HackerRank.com → wWW.hACKERrANK.COM\nPythonist 2 → pYTHONIST 2  \n\nFunction Description   \n\nComplete the swap_case function in the editor below.   \n\nswap_case has the following parameters:   \n\nstring s: the string to modify   \n\nReturns   \n\nstring: the modified string   \n\nInput Format\n\nA single line containing a string $\\boldsymbol{\\mathrm{~s~}}$.\n\nConstraints\n\n$0<len(s)\\leq1000$\n\nSample Input 0\nHackerRank.com presents \"Pythonist 2\".\n\nSample Output 0\nhACKERrANK.COM PRESENTS \"pYTHONIST 2\".",
+      "probabilities": {
+        "Easy": 0.8714833855628967,
+        "Medium": 0.10326272994279861,
+        "Hard": 0.02518247254192829,
+        "Cannot Solve": 7.145017298171297e-05
+      },
+      "predicted": "Easy",
+      "words": 86,
+      "characters": 647,
+      "numeric_features": {
+        "log_caracteres": 6.473890781402588,
+        "log_palabras": 4.465908050537109,
+        "log_lineas": 3.4965076446533203,
+        "n_ejemplos": 3.0,
+        "n_restricciones": 1.0,
+        "log_cantidad_numeros": 2.1972246170043945,
+        "log10_numero_maximo": 3.000434160232544,
+        "proporcion_simbolos": 0.010819165036082268,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.8714833855628967
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "taco_test_sample",
+      "row": 36,
+      "source_difficulty": "VERY_HARD",
+      "label": "Cannot Solve",
+      "url": "https://codeforces.com/problemset/problem/901/D",
+      "prompt": "You are given a connected undirected graph with n vertices and m edges. The vertices are enumerated from 1 to n. \n\nYou are given n integers c1, c2, ..., cn, each of them is between  - n and n, inclusive. It is also guaranteed that the parity of cv equals the parity of degree of vertex v. The degree of a vertex is the number of edges connected to it.\n\nYou are to write a weight between  - 2·n2 and 2·n2 (inclusive) on each edge in such a way, that for each vertex v the sum of weights on edges connected to this vertex is equal to cv, or determine that this is impossible.\n\nInput\n\nThe first line contains two integers n and m (2 ≤ n ≤ 105, n - 1 ≤ m ≤ 105) — the number of vertices and the number of edges.\n\nThe next line contains n integers c1, c2, ..., cn ( - n ≤ ci ≤ n), where ci is the required sum of weights of edges connected to vertex i. It is guaranteed that the parity of ci equals the parity of degree of vertex i.\n\nThe next m lines describe edges of the graph. The i-th of these lines contains two integers ai and bi (1 ≤ ai, bi ≤ n; ai ≠ bi), meaning that the i-th edge connects vertices ai and bi.\n\nIt is guaranteed that the given graph is connected and does not contain loops and multiple edges.\n\nOutput\n\nIf there is no solution, print \"NO\".\n\nOtherwise print \"YES\" and then m lines, the i-th of them is the weight of the i-th edge wi ( - 2·n2 ≤ wi ≤ 2·n2).\n\nExamples\n\nInput\n\n3 3\n2 2 2\n1 2\n2 3\n1 3\n\n\nOutput\n\nYES\n1\n1\n1\n\n\nInput\n\n4 3\n-1 0 2 1\n1 2\n2 3\n3 4\n\n\nOutput\n\nYES\n-1\n1\n1\n\n\nInput\n\n6 6\n3 5 5 5 1 5\n1 4\n3 2\n4 3\n4 5\n3 5\n5 6\n\n\nOutput\n\nYES\n3\n5\n3\n-1\n-3\n5\n\n\nInput\n\n4 4\n4 4 2 4\n1 2\n2 3\n3 4\n4 1\n\n\nOutput\n\nNO",
+      "probabilities": {
+        "Easy": 0.020788567140698433,
+        "Medium": 0.04203557223081589,
+        "Hard": 0.20645350217819214,
+        "Cannot Solve": 0.7307223677635193
+      },
+      "predicted": "Cannot Solve",
+      "words": 365,
+      "characters": 1615,
+      "numeric_features": {
+        "log_caracteres": 7.387709140777588,
+        "log_palabras": 5.902633190155029,
+        "log_lineas": 4.553876876831055,
+        "n_ejemplos": 1.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 4.477336883544922,
+        "log10_numero_maximo": 2.02530574798584,
+        "proporcion_simbolos": 0.014241485856473446,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Cannot Solve",
+        "confidence": 0.7307222485542297
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 0,
+      "label": null,
+      "prompt": "Write a function that returns the sum of two integers.",
+      "probabilities": {
+        "Easy": 0.9985509514808655,
+        "Medium": 0.0010644872672855854,
+        "Hard": 0.0003844863676931709,
+        "Cannot Solve": 1.8710617055717194e-08
+      },
+      "predicted": "Easy",
+      "words": 10,
+      "characters": 54,
+      "numeric_features": {
+        "log_caracteres": 4.007333278656006,
+        "log_palabras": 2.397895336151123,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.9985509514808655
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 1,
+      "label": null,
+      "prompt": "Given an array, find two numbers whose sum equals a target.",
+      "probabilities": {
+        "Easy": 0.972301185131073,
+        "Medium": 0.018049761652946472,
+        "Hard": 0.009647369384765625,
+        "Cannot Solve": 1.730301391944522e-06
+      },
+      "predicted": "Easy",
+      "words": 11,
+      "characters": 59,
+      "numeric_features": {
+        "log_caracteres": 4.094344615936279,
+        "log_palabras": 2.4849066734313965,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.9723010659217834
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 2,
+      "label": null,
+      "prompt": "Find the shortest path in a weighted graph using Dijkstra algorithm.",
+      "probabilities": {
+        "Easy": 0.4082920253276825,
+        "Medium": 0.5039017796516418,
+        "Hard": 0.08772636204957962,
+        "Cannot Solve": 7.984232070157304e-05
+      },
+      "predicted": "Medium",
+      "words": 11,
+      "characters": 68,
+      "numeric_features": {
+        "log_caracteres": 4.234106540679932,
+        "log_palabras": 2.4849066734313965,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Medium",
+        "confidence": 0.503902018070221
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 3,
+      "label": null,
+      "prompt": "Implement a lazy propagation segment tree for range updates and queries.",
+      "probabilities": {
+        "Easy": 0.5612673163414001,
+        "Medium": 0.2344425469636917,
+        "Hard": 0.20328550040721893,
+        "Cannot Solve": 0.0010047063697129488
+      },
+      "predicted": "Easy",
+      "words": 11,
+      "characters": 72,
+      "numeric_features": {
+        "log_caracteres": 4.290459632873535,
+        "log_palabras": 2.4849066734313965,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 1.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.5612670183181763
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 4,
+      "label": null,
+      "prompt": "Count Hamiltonian paths in a directed graph using bitmask dynamic programming.",
+      "probabilities": {
+        "Easy": 0.5050861835479736,
+        "Medium": 0.40572068095207214,
+        "Hard": 0.08871100097894669,
+        "Cannot Solve": 0.00048214549315162003
+      },
+      "predicted": "Easy",
+      "words": 11,
+      "characters": 78,
+      "numeric_features": {
+        "log_caracteres": 4.369447708129883,
+        "log_palabras": 2.4849066734313965,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.5050867199897766
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 5,
+      "label": null,
+      "prompt": "Prove correctness of an asynchronous Byzantine consensus algorithm.",
+      "probabilities": {
+        "Easy": 0.9445219039916992,
+        "Medium": 0.04296819120645523,
+        "Hard": 0.012497407384216785,
+        "Cannot Solve": 1.2484636499721091e-05
+      },
+      "predicted": "Easy",
+      "words": 8,
+      "characters": 67,
+      "numeric_features": {
+        "log_caracteres": 4.219507694244385,
+        "log_palabras": 2.1972246170043945,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.9445217847824097
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 6,
+      "label": null,
+      "prompt": "Implement a concurrent lock-free hash table with safe memory reclamation.",
+      "probabilities": {
+        "Easy": 0.4290808141231537,
+        "Medium": 0.3773016631603241,
+        "Hard": 0.19130699336528778,
+        "Cannot Solve": 0.002310602692887187
+      },
+      "predicted": "Easy",
+      "words": 10,
+      "characters": 73,
+      "numeric_features": {
+        "log_caracteres": 4.304065227508545,
+        "log_palabras": 2.397895336151123,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.013698630034923553,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.4290808439254761
+      },
+      "api_matches_direct": true
+    },
+    {
+      "group": "short_unlabeled",
+      "row": 7,
+      "label": null,
+      "prompt": "Escribe una función que ordene una lista de números.",
+      "probabilities": {
+        "Easy": 0.9779766201972961,
+        "Medium": 0.020382309332489967,
+        "Hard": 0.001640905044041574,
+        "Cannot Solve": 2.0366816499972629e-07
+      },
+      "predicted": "Easy",
+      "words": 9,
+      "characters": 52,
+      "numeric_features": {
+        "log_caracteres": 3.97029185295105,
+        "log_palabras": 2.3025851249694824,
+        "log_lineas": 0.6931471824645996,
+        "n_ejemplos": 0.0,
+        "n_restricciones": 0.0,
+        "log_cantidad_numeros": 0.0,
+        "log10_numero_maximo": 0.0,
+        "proporcion_simbolos": 0.0,
+        "menciona_modulo": 0.0,
+        "menciona_consultas": 0.0
+      },
+      "api": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.9779765009880066
+      },
+      "api_matches_direct": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="500" viewBox="0 0 1050 500">
+<rect width="1050" height="500" fill="white"/>
+<text x="40" y="35" font-family="sans-serif" font-size="22">TACO evaluation: per-class performance (n=30 per class)</text>
+<text x="40" y="60" font-family="sans-serif" font-size="13">Balanced diagnostic sample; training overlap unknown</text>
+<rect x="710" y="22" width="14" height="14" fill="#64748b"/><text x="730" y="34" font-family="sans-serif" font-size="13">Argmax</text>
+<rect x="815" y="22" width="14" height="14" fill="#2563eb"/><text x="835" y="34" font-family="sans-serif" font-size="13">Threshold</text>
+<text x="40" y="95" font-family="sans-serif" font-size="16">Easy</text>
+<text x="40" y="120" font-family="sans-serif" font-size="13">Precision</text>
+<rect x="40" y="128" width="95.00" height="20" fill="#64748b"/>
+<text x="234" y="143" font-family="sans-serif" font-size="12">0.50</text>
+<rect x="40" y="158" width="102.31" height="20" fill="#2563eb"/>
+<text x="234" y="173" font-family="sans-serif" font-size="12">0.54</text>
+<text x="40" y="225" font-family="sans-serif" font-size="13">Recall</text>
+<rect x="40" y="233" width="82.33" height="20" fill="#64748b"/>
+<text x="234" y="248" font-family="sans-serif" font-size="12">0.43</text>
+<rect x="40" y="263" width="44.33" height="20" fill="#2563eb"/>
+<text x="234" y="278" font-family="sans-serif" font-size="12">0.23</text>
+<text x="40" y="330" font-family="sans-serif" font-size="13">F1</text>
+<rect x="40" y="338" width="88.21" height="20" fill="#64748b"/>
+<text x="234" y="353" font-family="sans-serif" font-size="12">0.46</text>
+<rect x="40" y="368" width="61.86" height="20" fill="#2563eb"/>
+<text x="234" y="383" font-family="sans-serif" font-size="12">0.33</text>
+<text x="290" y="95" font-family="sans-serif" font-size="16">Medium</text>
+<text x="290" y="120" font-family="sans-serif" font-size="13">Precision</text>
+<rect x="290" y="128" width="95.00" height="20" fill="#64748b"/>
+<text x="484" y="143" font-family="sans-serif" font-size="12">0.50</text>
+<rect x="290" y="158" width="61.19" height="20" fill="#2563eb"/>
+<text x="484" y="173" font-family="sans-serif" font-size="12">0.32</text>
+<text x="290" y="225" font-family="sans-serif" font-size="13">Recall</text>
+<rect x="290" y="233" width="19.00" height="20" fill="#64748b"/>
+<text x="484" y="248" font-family="sans-serif" font-size="12">0.10</text>
+<rect x="290" y="263" width="120.33" height="20" fill="#2563eb"/>
+<text x="484" y="278" font-family="sans-serif" font-size="12">0.63</text>
+<text x="290" y="330" font-family="sans-serif" font-size="13">F1</text>
+<rect x="290" y="338" width="31.67" height="20" fill="#64748b"/>
+<text x="484" y="353" font-family="sans-serif" font-size="12">0.17</text>
+<rect x="290" y="368" width="81.12" height="20" fill="#2563eb"/>
+<text x="484" y="383" font-family="sans-serif" font-size="12">0.43</text>
+<text x="540" y="95" font-family="sans-serif" font-size="16">Hard</text>
+<text x="540" y="120" font-family="sans-serif" font-size="13">Precision</text>
+<rect x="540" y="128" width="53.33" height="20" fill="#64748b"/>
+<text x="734" y="143" font-family="sans-serif" font-size="12">0.28</text>
+<rect x="540" y="158" width="56.30" height="20" fill="#2563eb"/>
+<text x="734" y="173" font-family="sans-serif" font-size="12">0.30</text>
+<text x="540" y="225" font-family="sans-serif" font-size="13">Recall</text>
+<rect x="540" y="233" width="101.33" height="20" fill="#64748b"/>
+<text x="734" y="248" font-family="sans-serif" font-size="12">0.53</text>
+<rect x="540" y="263" width="50.67" height="20" fill="#2563eb"/>
+<text x="734" y="278" font-family="sans-serif" font-size="12">0.27</text>
+<text x="540" y="330" font-family="sans-serif" font-size="13">F1</text>
+<rect x="540" y="338" width="69.89" height="20" fill="#64748b"/>
+<text x="734" y="353" font-family="sans-serif" font-size="12">0.37</text>
+<rect x="540" y="368" width="53.33" height="20" fill="#2563eb"/>
+<text x="734" y="383" font-family="sans-serif" font-size="12">0.28</text>
+<text x="790" y="95" font-family="sans-serif" font-size="16">Cannot Solve</text>
+<text x="790" y="120" font-family="sans-serif" font-size="13">Precision</text>
+<rect x="790" y="128" width="98.06" height="20" fill="#64748b"/>
+<text x="984" y="143" font-family="sans-serif" font-size="12">0.52</text>
+<rect x="790" y="158" width="117.62" height="20" fill="#2563eb"/>
+<text x="984" y="173" font-family="sans-serif" font-size="12">0.62</text>
+<text x="790" y="225" font-family="sans-serif" font-size="13">Recall</text>
+<rect x="790" y="233" width="101.33" height="20" fill="#64748b"/>
+<text x="984" y="248" font-family="sans-serif" font-size="12">0.53</text>
+<rect x="790" y="263" width="82.33" height="20" fill="#2563eb"/>
+<text x="984" y="278" font-family="sans-serif" font-size="12">0.43</text>
+<text x="790" y="330" font-family="sans-serif" font-size="13">F1</text>
+<rect x="790" y="338" width="99.67" height="20" fill="#64748b"/>
+<text x="984" y="353" font-family="sans-serif" font-size="12">0.52</text>
+<rect x="790" y="368" width="96.86" height="20" fill="#2563eb"/>
+<text x="984" y="383" font-family="sans-serif" font-size="12">0.51</text>
+</svg>

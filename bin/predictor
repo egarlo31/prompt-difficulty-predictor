@@ -1,0 +1,125 @@
+#!/bin/sh
+# Prompt Difficulty Predictor launcher (managed installation)
+set -eu
+
+REPO_URL=${PDP_REPO_URL:-https://github.com/egarlo31/prompt-difficulty-predictor.git}
+REPO_DIR=${PDP_REPO_DIR:-"$HOME/.local/share/prompt-difficulty-predictor"}
+PORT=${PDP_PORT:-8001}
+READY_TIMEOUT=${PDP_READY_TIMEOUT:-900}
+PROJECT=${PDP_COMPOSE_PROJECT:-"pdp-launcher-$(printf '%s' "$REPO_DIR" | cksum | awk '{print $1}')"}
+export PDP_PORT="$PORT" COMPOSE_PROJECT_NAME="$PROJECT"
+
+usage() {
+    cat <<'EOF'
+Usage: predictor [start|stop|restart|update|status|logs|--help]
+
+start (default)  Clone or fast-forward, start, verify neural readiness, open browser
+update           Fetch, fast-forward, rebuild if changed, and start
+stop             Stop this launcher's application; retain the Hugging Face cache
+restart          Stop and start this launcher's application
+status           Show this launcher's containers
+logs             Follow this launcher's logs
+
+Environment: PDP_REPO_DIR, PDP_REPO_URL, PDP_PORT (default 8001),
+PDP_DECISION_POLICY (argmax or threshold), PDP_READY_TIMEOUT (seconds),
+PDP_COMPOSE_PROJECT. The default checkout is ~/.local/share/prompt-difficulty-predictor.
+EOF
+}
+fail() { printf '[ERROR] %s\n' "$*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null 2>&1 || fail "$1 is required but was not found."; }
+compose() { docker compose --project-directory "$REPO_DIR" -f "$REPO_DIR/compose.yaml" "$@"; }
+check_docker() {
+    need docker
+    docker compose version >/dev/null 2>&1 || fail 'Docker Compose is required (docker compose).'
+    docker info >/dev/null 2>&1 || fail 'Docker daemon is not running or is not accessible to this user.'
+    printf '[OK] Docker running\n'
+}
+check_checkout() {
+    [ -d "$REPO_DIR/.git" ] || fail "Managed checkout not found: $REPO_DIR. Run predictor start first."
+    [ -f "$REPO_DIR/compose.yaml" ] || fail "No compose.yaml in $REPO_DIR. Update or install a compatible version."
+}
+update_repo() {
+    need git
+    printf '[OK] Git available\n'
+    if [ ! -e "$REPO_DIR" ]; then
+        mkdir -p "$(dirname "$REPO_DIR")"
+        printf 'Cloning repository...\n'
+        git clone "$REPO_URL" "$REPO_DIR" || fail 'Repository clone failed.'
+    else
+        [ -d "$REPO_DIR/.git" ] || fail "Directory exists but is not a Git checkout: $REPO_DIR"
+        remote=$(git -C "$REPO_DIR" remote get-url origin) || fail 'Managed checkout has no origin remote.'
+        [ "$remote" = "$REPO_URL" ] || fail "Checkout origin differs from PDP_REPO_URL: $remote"
+        [ -z "$(git -C "$REPO_DIR" status --porcelain --untracked-files=normal)" ] || fail "Managed checkout has local changes; preserve or commit them before updating: $REPO_DIR"
+        branch=$(git -C "$REPO_DIR" symbolic-ref --quiet --short HEAD) || fail 'Managed checkout is in detached HEAD state.'
+        upstream=$(git -C "$REPO_DIR" rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null) || fail "Branch $branch has no upstream."
+        git -C "$REPO_DIR" fetch origin || fail 'Could not fetch repository updates.'
+        git -C "$REPO_DIR" merge --ff-only "$upstream" || fail 'Update is not a fast-forward; resolve the branch state without resetting local work.'
+    fi
+    check_checkout
+    printf '[OK] Repository ready\n'
+}
+start_app() {
+    update_repo
+    # A revision label also catches an interrupted or failed previous build.
+    PDP_SOURCE_REVISION=$(git -C "$REPO_DIR" rev-parse HEAD)
+    export PDP_SOURCE_REVISION
+    image_revision=$(docker image inspect -f '{{ index .Config.Labels "org.pdp.source-revision" }}' "$PROJECT-app" 2>/dev/null || :)
+    if [ "$PDP_SOURCE_REVISION" != "$image_revision" ]; then
+        printf 'Building application image...\n'
+        compose build app || fail 'Application image build failed.'
+    else
+        printf '[OK] Reusing application image\n'
+    fi
+    if ! compose up -d --no-build; then
+        printf '[ERROR] Container startup failed. If port %s is occupied, choose another with PDP_PORT=8002 predictor.\n' "$PORT" >&2
+        compose logs --tail=40 app >&2 || :
+        exit 1
+    fi
+    printf '[OK] Docker container started\n'
+    url="http://127.0.0.1:$PORT"
+    deadline=$(( $(date +%s) + READY_TIMEOUT ))
+    printf 'Waiting for API and neural predictor (first model download can take several minutes)...\n'
+    while ! curl --silent --fail --max-time 3 "$url/api/v1/health" >/dev/null; do
+        cid=$(compose ps --all -q app)
+        if [ -z "$cid" ] || [ "$(docker inspect -f '{{.State.Running}}' "$cid" 2>/dev/null || :)" != true ]; then
+            printf '[ERROR] Application container stopped during startup.\n' >&2
+            compose logs --tail=60 app >&2 || :
+            exit 1
+        fi
+        [ "$(date +%s)" -lt "$deadline" ] || { compose logs --tail=60 app >&2 || :; fail 'Timed out waiting for the API.'; }
+        sleep 2
+    done
+    remaining=$((deadline - $(date +%s)))
+    [ "$remaining" -gt 0 ] || fail 'Timed out before neural readiness check.'
+    if ! response=$(curl --silent --show-error --fail --max-time "$remaining" "$url/api/v1/ready"); then
+        compose logs --tail=60 app >&2 || :
+        fail 'Neural readiness failed or timed out. Check the logs and first-download internet access.'
+    fi
+    printf '%s' "$response" | grep -Eq '"predictor"[[:space:]]*:[[:space:]]*"neural"' || fail 'Unexpected neural readiness response.'
+    printf '[OK] Neural predictor ready\n\nApplication: http://localhost:%s/\n' "$PORT"
+}
+open_browser() {
+    url="http://localhost:$PORT/"
+    case $(uname -s) in
+        Darwin) if command -v open >/dev/null 2>&1 && open "$url"; then printf 'Opened browser.\n'; else printf 'Open the URL above in a browser.\n'; fi ;;
+        Linux) if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v xdg-open >/dev/null 2>&1 && xdg-open "$url" >/dev/null 2>&1; then printf 'Opened browser.\n'; else printf 'Open the URL above in a browser.\n'; fi ;;
+        *) printf 'Open the URL above in a browser.\n' ;;
+    esac
+}
+
+[ "$#" -le 1 ] || { usage >&2; exit 2; }
+command_name=${1:-start}
+case "$command_name" in -h|--help|help) usage; exit 0 ;; start|stop|restart|update|status|logs) ;; *) usage >&2; exit 2 ;; esac
+case "$PORT" in ''|*[!0-9]*) fail 'PDP_PORT must be a port number from 1 to 65535.' ;; esac
+[ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ] || fail 'PDP_PORT must be a port number from 1 to 65535.'
+case "$READY_TIMEOUT" in ''|*[!0-9]*) fail 'PDP_READY_TIMEOUT must be a positive number of seconds.' ;; esac
+[ "$READY_TIMEOUT" -gt 0 ] || fail 'PDP_READY_TIMEOUT must be positive.'
+printf 'Prompt Difficulty Predictor\n\n'
+check_docker
+case "$command_name" in
+    start|update) need curl; start_app; [ "$command_name" != start ] || open_browser ;;
+    restart) need curl; check_checkout; compose stop; start_app; open_browser ;;
+    stop) check_checkout; compose stop; printf '[OK] Application stopped; model cache retained.\n' ;;
+    status) check_checkout; compose ps --all ;;
+    logs) check_checkout; compose logs -f ;;
+esac

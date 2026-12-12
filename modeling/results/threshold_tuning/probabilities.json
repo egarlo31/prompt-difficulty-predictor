@@ -1,0 +1,3627 @@
+{
+  "dataset": "BAAI/TACO",
+  "revision": "d593ed0a2becbbc952230bb89be09189bf1056dc",
+  "source_split": "test",
+  "dataset_sha256": "5d99adc603500c05751aff9f61bed7bbd54a9ad5ea569d108b645346655aae44",
+  "seed": 42,
+  "selection": "60 normalized unique prompts per mapped class; half validation, half evaluation",
+  "independence_from_model_training": "unknown",
+  "classes": [
+    "Easy",
+    "Medium",
+    "Hard",
+    "Cannot Solve"
+  ],
+  "checkpoint_sha256": "772134c72fc01399fdb649ee1d767b6de0d7d9242869bc4774b501aab435bf9c",
+  "scaler_sha256": "dec4d7c2730a6b496ca281872467c2554a7a35b7c0cc76a5f5bf80338137ec2e",
+  "excluded_conflicting_normalized_groups": 0,
+  "normalized_duplicate_rows_collapsed": 3,
+  "available_unique_per_class": {
+    "Medium": 200,
+    "Cannot Solve": 199,
+    "Hard": 399,
+    "Easy": 199
+  },
+  "records": [
+    {
+      "id": "60e3eccf95c0139bf7cab341a653597bfa6eb66376527128022fa716c17e9931",
+      "row": 756,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 171,
+      "partition": "validation",
+      "probabilities": [
+        0.7079156637191772,
+        0.16604967415332794,
+        0.1224084421992302,
+        0.0036261940840631723
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "ac43db2634d92690799cbe1ed1be2faedc4661b08be79d4b261efe990906bc1b",
+      "row": 132,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 85,
+      "partition": "validation",
+      "probabilities": [
+        0.8846482634544373,
+        0.09913884848356247,
+        0.016146186739206314,
+        6.668027344858274e-05
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "93b6d772a6dba5a9100f5ae11304bb560e238234514a4260f855e4bfc698f123",
+      "row": 636,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 401,
+      "partition": "validation",
+      "probabilities": [
+        0.2845273017883301,
+        0.17508521676063538,
+        0.3458678424358368,
+        0.19451960921287537
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "22e570012f6dd15149ab1ca2d241a7c8869ce8ba3cd63e0f9f6e32eff6cb637e",
+      "row": 223,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 202,
+      "partition": "validation",
+      "probabilities": [
+        0.42516374588012695,
+        0.30178189277648926,
+        0.25294554233551025,
+        0.020108908414840698
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "5083e4d8a48214a7114a64f31f2cdd48ecfee4cad53bc183dcb3fdbe778f11b5",
+      "row": 193,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 184,
+      "partition": "validation",
+      "probabilities": [
+        0.5062125325202942,
+        0.23951779305934906,
+        0.2396208643913269,
+        0.014648879878222942
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "def7e6d5bb6899946ee1dd017002dc1859e7c5d768bc922df722eb2ed9f029ba",
+      "row": 33,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 451,
+      "partition": "validation",
+      "probabilities": [
+        0.048334069550037384,
+        0.1058780699968338,
+        0.31444838643074036,
+        0.5313394665718079
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "4dc379e1bd51d2f1718d1d1db72baca9943e0729dab68376b1382f59e687928a",
+      "row": 378,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 430,
+      "partition": "validation",
+      "probabilities": [
+        0.23967963457107544,
+        0.27750709652900696,
+        0.3925255835056305,
+        0.09028765559196472
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "1c24693cdfee84dc52f17a87772fc065472367ffc94379ec27e50d3ba1686083",
+      "row": 522,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 268,
+      "partition": "validation",
+      "probabilities": [
+        0.6943013072013855,
+        0.17719508707523346,
+        0.1193247064948082,
+        0.009178947657346725
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "b7a6201d2283459edfdcbb2ac13283ba74a30fb168a6e3d87873007ebc56e6ff",
+      "row": 748,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 225,
+      "partition": "validation",
+      "probabilities": [
+        0.729254961013794,
+        0.19725720584392548,
+        0.06999129801988602,
+        0.003496539779007435
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "390ed72c0c2007ce70984a77949e39f810a0e77ba7c6d1bab4e3ce929ffad5d3",
+      "row": 278,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 153,
+      "partition": "validation",
+      "probabilities": [
+        0.29729220271110535,
+        0.19481660425662994,
+        0.33657822012901306,
+        0.17131297290325165
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "6f240f70625308f1229df82f6036c296c320e8ea8db9893dc1dcfcd43475565d",
+      "row": 113,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 281,
+      "partition": "validation",
+      "probabilities": [
+        0.3244050145149231,
+        0.16004188358783722,
+        0.3836236000061035,
+        0.13192953169345856
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "19cd1a30d362b137d160fc5d0e053589decb20fd62afe3272c0c184977efd230",
+      "row": 894,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 39,
+      "partition": "validation",
+      "probabilities": [
+        0.8195372819900513,
+        0.04085784777998924,
+        0.1329604834318161,
+        0.00664442079141736
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "adde6e9f68938ec368cb83601b32bf15c287fe9ac012702007bbdf9687e1538d",
+      "row": 762,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 276,
+      "partition": "validation",
+      "probabilities": [
+        0.3268011510372162,
+        0.23249857127666473,
+        0.41533806920051575,
+        0.025362273678183556
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "0a0a41c1b972233669566a8dda405ff83f078e7087b7e9ad9408ce84ba887e83",
+      "row": 124,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 239,
+      "partition": "validation",
+      "probabilities": [
+        0.489144504070282,
+        0.26239877939224243,
+        0.22603587806224823,
+        0.02242082916200161
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "c200d6cce0c6b0a3b569a6b34f780f75444d3a7fd9fc332f40cb0b90ce3acc84",
+      "row": 720,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 300,
+      "partition": "validation",
+      "probabilities": [
+        0.2450316697359085,
+        0.23364569246768951,
+        0.3971010148525238,
+        0.124221570789814
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "bb32abf1971ae13859abb65664f11d1bba1b4034bd5010eb474f529d79b4af86",
+      "row": 496,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 405,
+      "partition": "validation",
+      "probabilities": [
+        0.1182805523276329,
+        0.18784882128238678,
+        0.4924830198287964,
+        0.20138761401176453
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "cae2c9c93ea24e716d9a6614fdfc7e9f33e9022af29b6360778a99936023b301",
+      "row": 855,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 371,
+      "partition": "validation",
+      "probabilities": [
+        0.1632012575864792,
+        0.29136955738067627,
+        0.3163001537322998,
+        0.22912897169589996
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "630c1ba2bf83a3ab1a07c7a02843b0ee2305f64ca91daddfbd358e5d022b864e",
+      "row": 191,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 52,
+      "partition": "validation",
+      "probabilities": [
+        0.8759586215019226,
+        0.06512441486120224,
+        0.05848981440067291,
+        0.0004271988873369992
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "ad9459d7dc6a9ed480e888bb986842d46048a0e17629450ed390834bc54da063",
+      "row": 839,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 27,
+      "partition": "validation",
+      "probabilities": [
+        0.9884109497070312,
+        0.006400252692401409,
+        0.005186882801353931,
+        1.90247908449237e-06
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "76bcb2c809747101e4983ed21f1025c4084b5832e1ca78a58b0140152d4f3da5",
+      "row": 252,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 184,
+      "partition": "validation",
+      "probabilities": [
+        0.5987911224365234,
+        0.2834247350692749,
+        0.11500553786754608,
+        0.002778632566332817
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "8a80290969e7c59a8b5b729dd36ead362282ca85ad4a95fd783a8b12a2fb108a",
+      "row": 482,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 272,
+      "partition": "validation",
+      "probabilities": [
+        0.47402381896972656,
+        0.19966620206832886,
+        0.28577080368995667,
+        0.040539246052503586
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "dfefb5ee2661e84bacdb7259b34705c56ad471c4b35def6b6117830c720fee1f",
+      "row": 937,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 305,
+      "partition": "validation",
+      "probabilities": [
+        0.47027093172073364,
+        0.3246861398220062,
+        0.1928873360157013,
+        0.012155640870332718
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "08a17876f2082b4660a4d12ac34f0463ff79568eef3da494e8cc135510d79ee2",
+      "row": 786,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 161,
+      "partition": "validation",
+      "probabilities": [
+        0.33600914478302,
+        0.20453432202339172,
+        0.24350842833518982,
+        0.21594806015491486
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "3209e8ace04c227e5edda85721c5aae9964e90d0eb994235b8a1733124572414",
+      "row": 755,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 188,
+      "partition": "validation",
+      "probabilities": [
+        0.8006090521812439,
+        0.15956291556358337,
+        0.039157163351774216,
+        0.0006709223962388933
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "84dc810b880d4e2a4b70dbed00e0b3f2163e9fe20d6770edbc67becd2aa90428",
+      "row": 818,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 275,
+      "partition": "validation",
+      "probabilities": [
+        0.1429845243692398,
+        0.18812912702560425,
+        0.3498600125312805,
+        0.31902632117271423
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "cef86d81f79a2e993c00b16dd722f23b21ceabbbb097775a8b51a14ea07188c9",
+      "row": 535,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 592,
+      "partition": "validation",
+      "probabilities": [
+        0.18346552550792694,
+        0.17348653078079224,
+        0.4427511692047119,
+        0.2002968043088913
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "d9a68abfa78327a47b85646ec22c36485cf1d0efdbefdc8f2939d8ef54a3e098",
+      "row": 130,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 323,
+      "partition": "validation",
+      "probabilities": [
+        0.5950543284416199,
+        0.13865263760089874,
+        0.24178652465343475,
+        0.0245064627379179
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "158c253fb41587507d9579343200e346c71d80435d701eed3ffb5f6dc657929b",
+      "row": 982,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 419,
+      "partition": "validation",
+      "probabilities": [
+        0.08477319777011871,
+        0.20324008166790009,
+        0.5092126131057739,
+        0.20277409255504608
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "fd11310e18e4abdf7635537646b645e9f17eef803e599f09742ad84b4f66bfc8",
+      "row": 745,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 483,
+      "partition": "validation",
+      "probabilities": [
+        0.2406696379184723,
+        0.1267361044883728,
+        0.30322912335395813,
+        0.3293651044368744
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "bfd6e235680ef4a62bd2339cce4af608194d8c3c2dade9d9676d06b0ea1e8f24",
+      "row": 934,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 284,
+      "partition": "validation",
+      "probabilities": [
+        0.5430782437324524,
+        0.3722263276576996,
+        0.08314455300569534,
+        0.0015509192598983645
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "2926b9fa8d45ea3b185375c36d62838172700f789a8bf20f58d9e9087bb07365",
+      "row": 352,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 321,
+      "partition": "evaluation",
+      "probabilities": [
+        0.15243743360042572,
+        0.22011728584766388,
+        0.4592744708061218,
+        0.16817085444927216
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "d0cbbf05c3302ade1b448cfd1976f920dea8cf1bdd73690a60c35cfdd3a24a99",
+      "row": 334,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 261,
+      "partition": "evaluation",
+      "probabilities": [
+        0.28923916816711426,
+        0.2516191303730011,
+        0.2654123604297638,
+        0.19372931122779846
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "02bd2356a7a9d76687e0435b4d0aeeed87ca7198d9d20242d1f073f9fbf64bc7",
+      "row": 531,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 287,
+      "partition": "evaluation",
+      "probabilities": [
+        0.23232807219028473,
+        0.42104610800743103,
+        0.27661359310150146,
+        0.0700121745467186
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "c6c4538a390b2d33e7219d67bdf1f2f2284e64ee6ef0de6b2bb99720068925cb",
+      "row": 254,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 267,
+      "partition": "evaluation",
+      "probabilities": [
+        0.28575417399406433,
+        0.23502644896507263,
+        0.3952959179878235,
+        0.08392346650362015
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "74a429e8a90dca7130e6fa1c37c1a7efa965a1e603037de416b706b1e70816a7",
+      "row": 51,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 300,
+      "partition": "evaluation",
+      "probabilities": [
+        0.22212956845760345,
+        0.27894049882888794,
+        0.3374330401420593,
+        0.16149689257144928
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "2bd8da80c3852c19e4b40c0c142e45ce9bc5e9b792c68cb05be331ce698e9a06",
+      "row": 478,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 310,
+      "partition": "evaluation",
+      "probabilities": [
+        0.0647701770067215,
+        0.24525180459022522,
+        0.36112964153289795,
+        0.3288484215736389
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "0894c5178e804a4dba4c8463be7afe8838bb69a2ddec3a025e4295017f475210",
+      "row": 754,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 529,
+      "partition": "evaluation",
+      "probabilities": [
+        0.01857774704694748,
+        0.054034702479839325,
+        0.31193286180496216,
+        0.6154546141624451
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "80cfafa3813b1677c1c172d6f5f760d73a38cc70a60ae56f755ce9b2985ada76",
+      "row": 685,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 385,
+      "partition": "evaluation",
+      "probabilities": [
+        0.3052433133125305,
+        0.2413664162158966,
+        0.297954261302948,
+        0.15543599426746368
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "7ef66543981209a5ebc2f22998004b188675bb9502ecebda2539a56a94497162",
+      "row": 898,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 257,
+      "partition": "evaluation",
+      "probabilities": [
+        0.44515034556388855,
+        0.2749290466308594,
+        0.24891240894794464,
+        0.03100818768143654
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "4242a1b0eb9974c474c7d7eb4304135ecbaf9c5489e0ded571a1ea98ade54587",
+      "row": 607,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 115,
+      "partition": "evaluation",
+      "probabilities": [
+        0.828880250453949,
+        0.15064749121665955,
+        0.020466627553105354,
+        5.627162408927688e-06
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "d54fd800e5452bd92bd7c2dce296ff71c1edca1f255a023006152510a442c04a",
+      "row": 935,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 239,
+      "partition": "evaluation",
+      "probabilities": [
+        0.7733489871025085,
+        0.12107207626104355,
+        0.10208569467067719,
+        0.0034931879490613937
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "90e740a7347335bcb0a70b49fa3c3e2fa1e284360d093d13984dd2c6deeea592",
+      "row": 174,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 195,
+      "partition": "evaluation",
+      "probabilities": [
+        0.40753549337387085,
+        0.24131853878498077,
+        0.2821360230445862,
+        0.06900995969772339
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "39bf27ab505ceb7d720db0303a8d95f57cd82b9368d28bad42cb7af0922c6b15",
+      "row": 24,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 86,
+      "partition": "evaluation",
+      "probabilities": [
+        0.8714833855628967,
+        0.10326272994279861,
+        0.02518247254192829,
+        7.145017298171297e-05
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "597dae120cf5a42dcd93f6cfb326a8582c27972759f10b60169c95f672cd6092",
+      "row": 147,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 371,
+      "partition": "evaluation",
+      "probabilities": [
+        0.23213890194892883,
+        0.16302986443042755,
+        0.4472903609275818,
+        0.15754079818725586
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e88d2c79f143218db2142fb084de97685a98aab87ce831e78661f56a84475426",
+      "row": 858,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 194,
+      "partition": "evaluation",
+      "probabilities": [
+        0.4715973734855652,
+        0.19613517820835114,
+        0.29594671726226807,
+        0.0363207571208477
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "321f49b2a685aae47007a2605557a399b608b15f04786269021ce3a5e914eaf8",
+      "row": 325,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 711,
+      "partition": "evaluation",
+      "probabilities": [
+        0.06853905320167542,
+        0.07027026265859604,
+        0.2821621000766754,
+        0.5790285468101501
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "85bf81b158d15b1b5ec8230347d08e7dba9c5d706405824222bd436948f29620",
+      "row": 576,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 412,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1653098613023758,
+        0.240790456533432,
+        0.43093347549438477,
+        0.16296617686748505
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "b654cd01a515d54493d65a5bfa39834cf753d6ad9d23ed5e513793f6e348acfa",
+      "row": 40,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 228,
+      "partition": "evaluation",
+      "probabilities": [
+        0.20007573068141937,
+        0.26892322301864624,
+        0.21691223978996277,
+        0.31408876180648804
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "e75f88c06675f092c21e3b0d2e473ab15b20854aa9cf6553a127702ab1a7993d",
+      "row": 267,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 87,
+      "partition": "evaluation",
+      "probabilities": [
+        0.8164476752281189,
+        0.10386774688959122,
+        0.07685989141464233,
+        0.0028246825095266104
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "52558ec0fabdde7159ffd3f3a1ffadaec0ecf89833b75ad91e1ac99e75a0f1ce",
+      "row": 428,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 176,
+      "partition": "evaluation",
+      "probabilities": [
+        0.43532150983810425,
+        0.3322608768939972,
+        0.21098220348358154,
+        0.02143537811934948
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "78fc658b06377dc340d26bc09355e9eec52e65313503d0bf68573ddca2d6b978",
+      "row": 404,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 567,
+      "partition": "evaluation",
+      "probabilities": [
+        0.06663202494382858,
+        0.07876195013523102,
+        0.4259430170059204,
+        0.4286629557609558
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "5bc910aedec5c6bccaa22ae1a1bfae4ff66b3fa6eaa0adf63e9653bcc8efc149",
+      "row": 988,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 479,
+      "partition": "evaluation",
+      "probabilities": [
+        0.2905714511871338,
+        0.1675315797328949,
+        0.3062976598739624,
+        0.2355993688106537
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "a0268970c502b756ec1e6870908e5a3d68e2d2248b12982061651d3dcd54d5c2",
+      "row": 449,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 316,
+      "partition": "evaluation",
+      "probabilities": [
+        0.10787022113800049,
+        0.10703501850366592,
+        0.4722362756729126,
+        0.3128584325313568
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "0bf4dd60e0b0a35ee4cc066b16c29ffd16bf3bcc7fc1c2f6140d4c6671e13b0c",
+      "row": 136,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 246,
+      "partition": "evaluation",
+      "probabilities": [
+        0.29335078597068787,
+        0.29769042134284973,
+        0.2600516080856323,
+        0.14890725910663605
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "6cf7f5fbc1d683f683f4da53035af98f08bf60fd8a5affa0e2309c356d40c868",
+      "row": 547,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 505,
+      "partition": "evaluation",
+      "probabilities": [
+        0.0338398739695549,
+        0.05597495287656784,
+        0.2853069007396698,
+        0.6248782277107239
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "3d6c75256b1de10f3aa483eff7a88087aaec198b2eec2af14807823570018713",
+      "row": 684,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 352,
+      "partition": "evaluation",
+      "probabilities": [
+        0.37192103266716003,
+        0.2708618640899658,
+        0.2669566869735718,
+        0.09026042371988297
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "a79e079c5bf9b39128a4dd37878c571769d02864c73fe1caaad712ccb1d6f359",
+      "row": 863,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 500,
+      "partition": "evaluation",
+      "probabilities": [
+        0.07639679312705994,
+        0.14097639918327332,
+        0.5325977802276611,
+        0.2500290274620056
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e817f25d7f8a4cffccd9160cd5f404c29711d5959c4e9bfed0bc315af442c999",
+      "row": 552,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 260,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1953052580356598,
+        0.1582918018102646,
+        0.5862072110176086,
+        0.06019578129053116
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "c8544c76ab009ab547ed87c35219e860d058ddbf2ee93736f3920ddb69b19256",
+      "row": 19,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 68,
+      "partition": "evaluation",
+      "probabilities": [
+        0.9943392872810364,
+        0.004037880338728428,
+        0.0016227714950218797,
+        1.2948081007380097e-07
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "76a178281e94ec4cba057fdd3ca4603ed26ff55e71d98582275860926b92a4f7",
+      "row": 436,
+      "label": "Easy",
+      "raw_label": "EASY",
+      "words": 107,
+      "partition": "evaluation",
+      "probabilities": [
+        0.8332362174987793,
+        0.08002092689275742,
+        0.08657506108283997,
+        0.0001678160042501986
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "9a3dd1bee1aac087534b1902857747814319ef2fb901a7d2f6494aa11a04bd53",
+      "row": 133,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 369,
+      "partition": "validation",
+      "probabilities": [
+        0.10378825664520264,
+        0.14334328472614288,
+        0.3731270730495453,
+        0.3797413110733032
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "4b490563a9bfbaebe63a754230e3259cc2b029dad54778794a223386882925fd",
+      "row": 15,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 314,
+      "partition": "validation",
+      "probabilities": [
+        0.29023078083992004,
+        0.12338869273662567,
+        0.3633224666118622,
+        0.22305801510810852
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "7725bc00b6670115da4a82a4359af64faa8e60b90ce959720c83ff659f599d5c",
+      "row": 253,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 255,
+      "partition": "validation",
+      "probabilities": [
+        0.37691810727119446,
+        0.2764151990413666,
+        0.26472464203834534,
+        0.08194202184677124
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "b407d5708d5cd25cd1812d43053a616b5e0eb29435f51c9455191dddd6396237",
+      "row": 933,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 369,
+      "partition": "validation",
+      "probabilities": [
+        0.21856418251991272,
+        0.15299385786056519,
+        0.35297253727912903,
+        0.2754693627357483
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "5ec6c48c0a0fc5b9ad17d00ac1c079b7f7b1ee025c1a87db0e5bfae8d92939f2",
+      "row": 140,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 515,
+      "partition": "validation",
+      "probabilities": [
+        0.14990055561065674,
+        0.26635149121284485,
+        0.37767454981803894,
+        0.20607346296310425
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "171ae97523632b6be24521d1b9bbc72f08c61ba7ac4e249e2e41161b305004bd",
+      "row": 577,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 399,
+      "partition": "validation",
+      "probabilities": [
+        0.1583072543144226,
+        0.16537731885910034,
+        0.38858866691589355,
+        0.2877267003059387
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "b446675d40b3bd00075715e26562d6f718957da7a4f6bd2a0c89bc13fa977989",
+      "row": 525,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 482,
+      "partition": "validation",
+      "probabilities": [
+        0.02170753665268421,
+        0.038199007511138916,
+        0.2642837464809418,
+        0.6758096814155579
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "71dd217934e9ed5e359f150bee3d3968e2946a56dec23526a7cf6b9d0302ea21",
+      "row": 316,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 251,
+      "partition": "validation",
+      "probabilities": [
+        0.1481093019247055,
+        0.6479174494743347,
+        0.15159782767295837,
+        0.052375439554452896
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "28086db15149ad3e597e0dfd9c53500f499a1198c5aae41a91462ef248b9398d",
+      "row": 656,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 359,
+      "partition": "validation",
+      "probabilities": [
+        0.08925557136535645,
+        0.25126129388809204,
+        0.5584319233894348,
+        0.1010511964559555
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "302a0f3049b83bed0dcf5a2dceb13d15543d5947ac7d6831bc63918ef7755006",
+      "row": 391,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 333,
+      "partition": "validation",
+      "probabilities": [
+        0.0531301386654377,
+        0.13262705504894257,
+        0.39751577377319336,
+        0.4167270362377167
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "a7aa6fd7af36291076fe3e1ffba917e8ed32e0f5e7151f1d5b414a944e0cbed1",
+      "row": 885,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 471,
+      "partition": "validation",
+      "probabilities": [
+        0.15583406388759613,
+        0.15441006422042847,
+        0.4508097469806671,
+        0.23894615471363068
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "646aba25b673a42e5059e956526c77d60a8858edb35fbd3c01080c6a1bf387f9",
+      "row": 613,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 369,
+      "partition": "validation",
+      "probabilities": [
+        0.05799076706171036,
+        0.1592092663049698,
+        0.36528900265693665,
+        0.4175109267234802
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "81badba8b3081dfa277e965fb3fc5243d918cac89bc9f779690b5ccdecfe4d1c",
+      "row": 291,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 419,
+      "partition": "validation",
+      "probabilities": [
+        0.277873694896698,
+        0.2874765694141388,
+        0.3439870774745941,
+        0.09066268801689148
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "03bf5ee849c56384851b1cba8a536cb83d2799cf56f9d20535ef37dff45142a6",
+      "row": 689,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 212,
+      "partition": "validation",
+      "probabilities": [
+        0.5342477560043335,
+        0.3037130832672119,
+        0.11373772472143173,
+        0.04830140992999077
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "2f97583cb9f934dd4fbd0276adf7a779599d8d35e7741a0d5d77367baa11016c",
+      "row": 103,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 265,
+      "partition": "validation",
+      "probabilities": [
+        0.1723909080028534,
+        0.1651315540075302,
+        0.3169279992580414,
+        0.3455495536327362
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "b2520c00ab056607d9f897db6457308470e4817111767fef3a9d00df8ca05752",
+      "row": 247,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 696,
+      "partition": "validation",
+      "probabilities": [
+        0.08735567331314087,
+        0.2265605330467224,
+        0.5219215154647827,
+        0.16416220366954803
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "3fc9c1ba988697854291a2707f46ff023e8d2c6f5f0313144a578f3ea413e80e",
+      "row": 598,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 415,
+      "partition": "validation",
+      "probabilities": [
+        0.04878787696361542,
+        0.10099926590919495,
+        0.3359725773334503,
+        0.5142403244972229
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "8e98bad2d9705526d09eb1f51c8a752e84b649d7040ef4993bc74569c05edd17",
+      "row": 244,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 271,
+      "partition": "validation",
+      "probabilities": [
+        0.3859701454639435,
+        0.25211480259895325,
+        0.3228474259376526,
+        0.039067592471838
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "82ff487dcea91d596ffe728a8e0965bd636240507d82a29d14aa001722bd6c3e",
+      "row": 733,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 417,
+      "partition": "validation",
+      "probabilities": [
+        0.19410812854766846,
+        0.15821924805641174,
+        0.37145742774009705,
+        0.27621525526046753
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "c90677d0e915f9b7789dcca12ec8637850998248131fb8ac305c370693b1bba1",
+      "row": 660,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 183,
+      "partition": "validation",
+      "probabilities": [
+        0.5886101126670837,
+        0.2573644518852234,
+        0.1309124082326889,
+        0.023113083094358444
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "f25a94711b71a63184de13da250a34c971a099232b96ecf91d92c9dbe732f742",
+      "row": 583,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 616,
+      "partition": "validation",
+      "probabilities": [
+        0.18811510503292084,
+        0.23126275837421417,
+        0.3649812936782837,
+        0.21564088761806488
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "211f21a521307f9d1f714797fe1237ca0a650c5f2a803a58bd09a34960ebd9a3",
+      "row": 907,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 351,
+      "partition": "validation",
+      "probabilities": [
+        0.12354947626590729,
+        0.31065601110458374,
+        0.4392562210559845,
+        0.1265382170677185
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "417bfc55f26b3365d284a8f91aa1332b137d5c52eac64b9233ad5b011e66cda3",
+      "row": 7,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 309,
+      "partition": "validation",
+      "probabilities": [
+        0.3844555914402008,
+        0.2410464733839035,
+        0.33879354596138,
+        0.03570439666509628
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "e88156d339e2ffbe38cac442262a086851dae5449363027fd5e94732bcb053fc",
+      "row": 418,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 450,
+      "partition": "validation",
+      "probabilities": [
+        0.2201908677816391,
+        0.19523312151432037,
+        0.5114260911941528,
+        0.07314987480640411
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "88e36fe93c0ea77ccc46ab68d7d70dea463f6629b704f35af66a99c2039241e4",
+      "row": 256,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 386,
+      "partition": "validation",
+      "probabilities": [
+        0.4693647623062134,
+        0.32173967361450195,
+        0.17729471623897552,
+        0.03160087764263153
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "49c6fab5ea9e118c29b9fe8f336227d4bc37a2ad424136d0935022ee79e0205b",
+      "row": 939,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 378,
+      "partition": "validation",
+      "probabilities": [
+        0.22144676744937897,
+        0.1486562192440033,
+        0.465760737657547,
+        0.1641363501548767
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e6f01c0c6bdeddfe893b3cafd37aa4d8e6801bc75d68d592ae5ba1faaad98873",
+      "row": 721,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 216,
+      "partition": "validation",
+      "probabilities": [
+        0.33653247356414795,
+        0.33213478326797485,
+        0.2947832942008972,
+        0.036549489945173264
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "807955cc973eb9159c78261f59f7b0c11b009994cd1724b5709e37e1e726ddaa",
+      "row": 523,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 391,
+      "partition": "validation",
+      "probabilities": [
+        0.030682504177093506,
+        0.047678470611572266,
+        0.24392960965633392,
+        0.6777094602584839
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "8dbcabb0ae617fa7e8be9940fe957482862a602d2f6f7d51907386d0ff30550d",
+      "row": 741,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 226,
+      "partition": "validation",
+      "probabilities": [
+        0.06617320328950882,
+        0.13612240552902222,
+        0.5946197509765625,
+        0.20308463275432587
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "f612f84d3c25d0add769f0757a12fd3300bac92eff36a190d15ec60707d9dab2",
+      "row": 262,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 98,
+      "partition": "validation",
+      "probabilities": [
+        0.9139639735221863,
+        0.05602509528398514,
+        0.027960993349552155,
+        0.002049872186034918
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "f8c9551ed527c30c14040433ec991b99c6144579a0debc806fd0aef58611557c",
+      "row": 963,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 382,
+      "partition": "evaluation",
+      "probabilities": [
+        0.30951520800590515,
+        0.2949192225933075,
+        0.31278446316719055,
+        0.08278106898069382
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "3a5c5ed5e77070f501afb99f99f51f9c526cfa39113da7f2125c36c738d127ff",
+      "row": 273,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 170,
+      "partition": "evaluation",
+      "probabilities": [
+        0.0748124048113823,
+        0.3058111071586609,
+        0.3831717073917389,
+        0.23620471358299255
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "80939acb38c7a4ea56e75b67268fdc69c69b5fed062991a45b830cb87b8695ad",
+      "row": 789,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 569,
+      "partition": "evaluation",
+      "probabilities": [
+        0.08072051405906677,
+        0.11141768097877502,
+        0.3910423815250397,
+        0.4168194532394409
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "3db01d21b53b21d7c6d8e5f4482cae34de902c7ea679887ec945f9a661429c7b",
+      "row": 595,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 289,
+      "partition": "evaluation",
+      "probabilities": [
+        0.17024549841880798,
+        0.24925807118415833,
+        0.21080346405506134,
+        0.36969298124313354
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "21d44d9005423945ba76421ce5567f6721c46dd836f18f70f0b4071c9790a7e0",
+      "row": 591,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 253,
+      "partition": "evaluation",
+      "probabilities": [
+        0.20127727091312408,
+        0.30131903290748596,
+        0.37468406558036804,
+        0.12271956354379654
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "b7d893019b0436ce07087d74fcb88d4cd7c453737b589b1018b2d24856920241",
+      "row": 804,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 209,
+      "partition": "evaluation",
+      "probabilities": [
+        0.15023882687091827,
+        0.23900502920150757,
+        0.40765583515167236,
+        0.20310033857822418
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "df53607e462447a3aa9d1d4620942354306f7538218a2b87cae42beeb326ab7b",
+      "row": 730,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 277,
+      "partition": "evaluation",
+      "probabilities": [
+        0.20173279941082,
+        0.44176971912384033,
+        0.3082643449306488,
+        0.048233117908239365
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "e3d6ac82f0ad50ac6717cbc148b234a73ee3ad44873f66109ceafc6a8b27a9e9",
+      "row": 43,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 224,
+      "partition": "evaluation",
+      "probabilities": [
+        0.051496103405952454,
+        0.08210015296936035,
+        0.2868441641330719,
+        0.5795595645904541
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "b1c5ebbf5885dca96b382efdd23c192a946388d984f1091def58ea2447fc455d",
+      "row": 824,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 326,
+      "partition": "evaluation",
+      "probabilities": [
+        0.08153773844242096,
+        0.09816376864910126,
+        0.5165478587150574,
+        0.3037506639957428
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "8179859a813160318594eb6123695c1316a141a2868ca682967c4fe7b13776e2",
+      "row": 687,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 189,
+      "partition": "evaluation",
+      "probabilities": [
+        0.14220188558101654,
+        0.4501211941242218,
+        0.3722642660140991,
+        0.035412587225437164
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "81f66b876295fd742208635a8add085794550462df28eea0d42ebd71a74283aa",
+      "row": 31,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 571,
+      "partition": "evaluation",
+      "probabilities": [
+        0.23304829001426697,
+        0.2373155653476715,
+        0.45615750551223755,
+        0.07347865402698517
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e403b635f5834be6f32a203001690769d26a7e6705621591a8bf0fd4cc69c9a9",
+      "row": 0,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 149,
+      "partition": "evaluation",
+      "probabilities": [
+        0.3398727476596832,
+        0.28817757964134216,
+        0.3484029471874237,
+        0.02354666404426098
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e5bedcaf4df360ca9fe49a9b2c7323a455eb504552cf09e744c1a87a51159e53",
+      "row": 21,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 605,
+      "partition": "evaluation",
+      "probabilities": [
+        0.12026042491197586,
+        0.20711198449134827,
+        0.4723675549030304,
+        0.20026005804538727
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "8e63328f1e6a1f62fa77fcc26c0ccfdcea1050a83e7c81de3883b0256c91cd2c",
+      "row": 269,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 393,
+      "partition": "evaluation",
+      "probabilities": [
+        0.34402939677238464,
+        0.193402960896492,
+        0.2568165063858032,
+        0.20575109124183655
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "abbb5e9c26190d51db4d3c8db5ebf90404f7273768c9340be8bec8f6b3352bc1",
+      "row": 317,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 173,
+      "partition": "evaluation",
+      "probabilities": [
+        0.02810412086546421,
+        0.12730568647384644,
+        0.4348175823688507,
+        0.4097725450992584
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e306bbd48bf8aea8c621d0675f9d55647af9349ab75ff190dfebe090b5a3e99b",
+      "row": 627,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 605,
+      "partition": "evaluation",
+      "probabilities": [
+        0.10887021571397781,
+        0.09964848309755325,
+        0.3988984227180481,
+        0.39258289337158203
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "6cee179d4545842a2cca326b0f89c6dc07e1d669f489a88e5f16d36eb2cb620d",
+      "row": 662,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 561,
+      "partition": "evaluation",
+      "probabilities": [
+        0.10071852803230286,
+        0.09710574150085449,
+        0.41903549432754517,
+        0.3831401765346527
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "71d772dec31fe7ca566db10260bbe37bda4643f70583a286ed6e9543c1efe992",
+      "row": 584,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 321,
+      "partition": "evaluation",
+      "probabilities": [
+        0.5488384962081909,
+        0.18184179067611694,
+        0.21911025047302246,
+        0.05020953714847565
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "6d26501bfff758ff410452c6521cecefc3dac7925194477c07d19e353059b4b9",
+      "row": 659,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 505,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1834312230348587,
+        0.19477590918540955,
+        0.4029940068721771,
+        0.21879883110523224
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "cfe98b61b3b2ccf298ae097a918be2841f02af6dfbab718499b2857918bbb3e4",
+      "row": 509,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 228,
+      "partition": "evaluation",
+      "probabilities": [
+        0.36699795722961426,
+        0.23549026250839233,
+        0.3551117181777954,
+        0.04240008443593979
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "e0933ff89d2426d75de98961c49ff706b8cb5fbec19471619fca9643acebcfac",
+      "row": 644,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 436,
+      "partition": "evaluation",
+      "probabilities": [
+        0.05479000508785248,
+        0.13984112441539764,
+        0.6909980177879333,
+        0.1143709197640419
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "390a9c205e998797bb7788a22e4f540205d9ad060d7cf578792cd669df897a8f",
+      "row": 382,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 406,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1992182582616806,
+        0.1324729323387146,
+        0.4505680799484253,
+        0.21774077415466309
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "4d27ebb4d9933c1bc9969538d877f27872fa2f3e9705cbdde0baef2c3dc7ef9b",
+      "row": 306,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 482,
+      "partition": "evaluation",
+      "probabilities": [
+        0.12074434012174606,
+        0.1688968539237976,
+        0.4031248390674591,
+        0.3072339594364166
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "08f77cf7e9be9eac329a29963c5ffd6a15ba8d9c88e3a6124431c9aaf9c98ba1",
+      "row": 643,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 328,
+      "partition": "evaluation",
+      "probabilities": [
+        0.2867830991744995,
+        0.19809620082378387,
+        0.415976345539093,
+        0.09914437681436539
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "db6d5033ba86d75f33d115bb175846802bc28eab807a65b1a8a08435d2d7909d",
+      "row": 199,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 163,
+      "partition": "evaluation",
+      "probabilities": [
+        0.2753170430660248,
+        0.2472238838672638,
+        0.3914768397808075,
+        0.08598218858242035
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "8e7cdad01dbc87b06565873c1850ad40a85c4a2898dcadc1f013ba3e26df0523",
+      "row": 959,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 452,
+      "partition": "evaluation",
+      "probabilities": [
+        0.050835732370615005,
+        0.5596879124641418,
+        0.3785833418369293,
+        0.010892951861023903
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "55665d7c9f8e2fd3c1759768bac20043ca5dd4b40bb7dad9de2ff45c21260166",
+      "row": 284,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 400,
+      "partition": "evaluation",
+      "probabilities": [
+        0.13467296957969666,
+        0.2930048406124115,
+        0.465228408575058,
+        0.10709372162818909
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "1dbc16f51c833f396038689e24d4148b32146f35a1488b1b2bd803ac9b168661",
+      "row": 699,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 341,
+      "partition": "evaluation",
+      "probabilities": [
+        0.16602668166160583,
+        0.18008440732955933,
+        0.5367951393127441,
+        0.1170937567949295
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "7a4171552657304806438bfd57f4696ca0c512ae42ba589ba3e89ad257361283",
+      "row": 770,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 302,
+      "partition": "evaluation",
+      "probabilities": [
+        0.22603970766067505,
+        0.21020585298538208,
+        0.45799484848976135,
+        0.1057596206665039
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "5059be858b22b0bca5f89b065af36debc7a91131bbcea52fec69f5b6e5df55e4",
+      "row": 840,
+      "label": "Medium",
+      "raw_label": "MEDIUM",
+      "words": 444,
+      "partition": "evaluation",
+      "probabilities": [
+        0.023572588339447975,
+        0.09123634546995163,
+        0.4280407726764679,
+        0.45715028047561646
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "017ebf13013d62c7b2e1241e839d6a89b9a2e18e7d058886c72f721b04e09f2d",
+      "row": 233,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 388,
+      "partition": "validation",
+      "probabilities": [
+        0.03943952918052673,
+        0.08053445816040039,
+        0.300048291683197,
+        0.5799776911735535
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "a8bd436670631e2d405473d302b6c4630b88109f641eb1b7cd3a2721d5b48349",
+      "row": 499,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 217,
+      "partition": "validation",
+      "probabilities": [
+        0.20346342027187347,
+        0.09570273011922836,
+        0.25399547815322876,
+        0.44683828949928284
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "42d72123c6620441d2765f154cceddf8ec929ff31c688fb38408bf22497a0751",
+      "row": 335,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 483,
+      "partition": "validation",
+      "probabilities": [
+        0.06429095566272736,
+        0.07618527114391327,
+        0.35701170563697815,
+        0.5025120973587036
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "514e871662120a741e9b7c4648bc6c34a0dab6714867d3a9fbf45c19b650a598",
+      "row": 473,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 625,
+      "partition": "validation",
+      "probabilities": [
+        0.03203161060810089,
+        0.09275702387094498,
+        0.20430144667625427,
+        0.6709098815917969
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "679b2ed7acbcd54cfd8271a01507f924301914203067975182efb6824fdc029b",
+      "row": 507,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 389,
+      "partition": "validation",
+      "probabilities": [
+        0.22256974875926971,
+        0.20905427634716034,
+        0.4036824703216553,
+        0.16469348967075348
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "70777ebbedc80c42be811328a737b8d390b0637451d1e810a09f0c7ca293d17c",
+      "row": 248,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 269,
+      "partition": "validation",
+      "probabilities": [
+        0.1161937564611435,
+        0.14181680977344513,
+        0.4174228608608246,
+        0.3245666027069092
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "433ceb39c72c010a7ca380a02eadf12ca1e440483bccfba658ce6708fb95f38d",
+      "row": 874,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 341,
+      "partition": "validation",
+      "probabilities": [
+        0.22463810443878174,
+        0.13416893780231476,
+        0.32785043120384216,
+        0.31334248185157776
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "18d68fb583f12906ed7d79ccddcb6649131b4fb682a6fbddab2b5ee83bd27c3f",
+      "row": 198,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 198,
+      "partition": "validation",
+      "probabilities": [
+        0.5160625576972961,
+        0.10425303131341934,
+        0.2774519622325897,
+        0.10223246365785599
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "c2aa94c0f09307de861df52fbe5c5aeefc98873d41f9e0d2ab8272c2cf192067",
+      "row": 519,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 251,
+      "partition": "validation",
+      "probabilities": [
+        0.07898937910795212,
+        0.15067672729492188,
+        0.44351527094841003,
+        0.3268186151981354
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "9130bd7e8d6ac386e960534e0e75d9f2f9fa11a8b53ab5b083b1c34d711d0ff7",
+      "row": 953,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 357,
+      "partition": "validation",
+      "probabilities": [
+        0.1119951531291008,
+        0.11026012152433395,
+        0.29486772418022156,
+        0.4828770160675049
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "3ff65d9a62db08524fedcb9932236bec63b027aefa66b006565eb0420089889c",
+      "row": 692,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 243,
+      "partition": "validation",
+      "probabilities": [
+        0.24449749290943146,
+        0.2944626212120056,
+        0.401354044675827,
+        0.059685785323381424
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "796029c7eaf45a29085fbf61081c41de49bdb4d105cf1bf8b306fabd2d444273",
+      "row": 282,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 261,
+      "partition": "validation",
+      "probabilities": [
+        0.02981782704591751,
+        0.054035529494285583,
+        0.18279114365577698,
+        0.7333555221557617
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "b76536e901da0944a99d5a3f737e3d00b7f8026a602742f3480597d21220b0d8",
+      "row": 555,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 386,
+      "partition": "validation",
+      "probabilities": [
+        0.3195873498916626,
+        0.20703482627868652,
+        0.36505234241485596,
+        0.10832548886537552
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "ce17688b653e8dfc6bea0b9c59fd8092268f039dcad202f23147b5dbf90c09e1",
+      "row": 981,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 289,
+      "partition": "validation",
+      "probabilities": [
+        0.05421426519751549,
+        0.09840507805347443,
+        0.46681854128837585,
+        0.3805621564388275
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "00f79f23c0625bf3de6da4476bf008e4b1d82bf581910782e30d5643682aa5b6",
+      "row": 890,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 300,
+      "partition": "validation",
+      "probabilities": [
+        0.2307523638010025,
+        0.20091202855110168,
+        0.4209003150463104,
+        0.1474352926015854
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "f9395310acd28e35a117a55414d9d8ce77c995842bea92c3d082453bbd6c6dcb",
+      "row": 369,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 273,
+      "partition": "validation",
+      "probabilities": [
+        0.34538716077804565,
+        0.2128939926624298,
+        0.34678545594215393,
+        0.09493336081504822
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "3f7d9ccc235b0569e296a2874eb8a28813c57317ed26e01be40413dcd2431075",
+      "row": 194,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 377,
+      "partition": "validation",
+      "probabilities": [
+        0.1432781219482422,
+        0.15684646368026733,
+        0.3453350365161896,
+        0.3545404076576233
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "86ed4465906e330db9143b0c91fd8b4d49c71e0223d906720abaa286c926a536",
+      "row": 961,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 453,
+      "partition": "validation",
+      "probabilities": [
+        0.10012181848287582,
+        0.11542829126119614,
+        0.41888150572776794,
+        0.3655684292316437
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "bc533f9a85011ea59ecaf468c259067841fcb1676e6c49f899bdc03c1dbdab1a",
+      "row": 324,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 408,
+      "partition": "validation",
+      "probabilities": [
+        0.008751118555665016,
+        0.03388199210166931,
+        0.3663747012615204,
+        0.5909921526908875
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "0f08edbb7de08a60a68092787791e5aa9e32f4c8197e0044f9a553695b54b2a8",
+      "row": 437,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 166,
+      "partition": "validation",
+      "probabilities": [
+        0.31192243099212646,
+        0.12834817171096802,
+        0.3688194453716278,
+        0.1909099519252777
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "f26f0a23e30922b976768c5d453b5f5b255c5add3429e3f1ddd870e87c560f59",
+      "row": 60,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 590,
+      "partition": "validation",
+      "probabilities": [
+        0.06339341402053833,
+        0.1497172862291336,
+        0.34842997789382935,
+        0.4384593069553375
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "a0e6e13bd832757dc45bfbfb1c2a0f13b08efa07d01dfc0b6f920aa0322af4b3",
+      "row": 922,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 430,
+      "partition": "validation",
+      "probabilities": [
+        0.10351573675870895,
+        0.12002628296613693,
+        0.38637813925743103,
+        0.3900798559188843
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "333b6360cf454cbcdd5ae7e56196f8375890f3db76d876b342273cc69f683533",
+      "row": 158,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 295,
+      "partition": "validation",
+      "probabilities": [
+        0.15444502234458923,
+        0.23746053874492645,
+        0.26147639751434326,
+        0.34661805629730225
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "627a9b9e7a4ab112a422e5a44c7d2e322f2304ae4b292d3243ee7bc669e5b85b",
+      "row": 49,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 190,
+      "partition": "validation",
+      "probabilities": [
+        0.012547684833407402,
+        0.043935079127550125,
+        0.39836862683296204,
+        0.5451486110687256
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "8e4ab0eea02cf6fb2c8b538df4127cf605e5c2251edf032233e55cf784dd8e44",
+      "row": 87,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 341,
+      "partition": "validation",
+      "probabilities": [
+        0.0711948499083519,
+        0.18627268075942993,
+        0.4753655195236206,
+        0.26716703176498413
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "88c5f3cfe628a2294ac33f5c68553c7332c61293757b03b2a1f37d07dd3386b5",
+      "row": 647,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 238,
+      "partition": "validation",
+      "probabilities": [
+        0.22778691351413727,
+        0.24868892133235931,
+        0.3355327546596527,
+        0.1879914253950119
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "85b49582f798a34b2873934e93dec5a5fc10997ab014d6566effe70d7f5ee95c",
+      "row": 307,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 291,
+      "partition": "validation",
+      "probabilities": [
+        0.07075894623994827,
+        0.09918691217899323,
+        0.480888307094574,
+        0.34916576743125916
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "2324a0ac2e6577770e9f5a362034113b2d1c6ee94d3201c0bb9eda45a9e67e2c",
+      "row": 295,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 630,
+      "partition": "validation",
+      "probabilities": [
+        0.05786724016070366,
+        0.11909587681293488,
+        0.6070899963378906,
+        0.2159469574689865
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "11c99611fdfe57dc9d25414b1aab2dea28eb12399bc4ab5cecc007e789041e51",
+      "row": 61,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 186,
+      "partition": "validation",
+      "probabilities": [
+        0.5847693681716919,
+        0.2696724534034729,
+        0.13480503857135773,
+        0.010753174312412739
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "eb88f0b1d91db77ce0fc0e7acfc3346fc6d9fc3f57cd8565b83616e183ce4d8a",
+      "row": 66,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 362,
+      "partition": "validation",
+      "probabilities": [
+        0.07657194137573242,
+        0.07426800578832626,
+        0.3580740988254547,
+        0.4910859167575836
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "60fa3526c0b8d2724492f368bec079bc14b15a6328614e237b8adae3d5a5bb8b",
+      "row": 454,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 587,
+      "partition": "evaluation",
+      "probabilities": [
+        0.044381897896528244,
+        0.08360930532217026,
+        0.338681161403656,
+        0.5333276391029358
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "06aa02a3e79af609625ed353ae781b38a883ec70089fd6822b07c604c60fb736",
+      "row": 323,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 175,
+      "partition": "evaluation",
+      "probabilities": [
+        0.17308573424816132,
+        0.13141624629497528,
+        0.3903234302997589,
+        0.3051745891571045
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "ad5f2d718306bdd1ce468219b45f01dcbae13b0c8fb8505dcfa1b8c0db14771a",
+      "row": 889,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 793,
+      "partition": "evaluation",
+      "probabilities": [
+        0.07743300497531891,
+        0.07964394986629486,
+        0.287271648645401,
+        0.5556513667106628
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "2138f001b91c73d1e474ba996b91a4e2d554caf9c88b91d017ca33876c4852f3",
+      "row": 886,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 402,
+      "partition": "evaluation",
+      "probabilities": [
+        0.16285698115825653,
+        0.2149975299835205,
+        0.47655975818634033,
+        0.14558574557304382
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "3175eba7964e117c4a3302a5354d83051bc7f5c26d6569c198dc2a648dde65f1",
+      "row": 497,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 295,
+      "partition": "evaluation",
+      "probabilities": [
+        0.6209691762924194,
+        0.22672787308692932,
+        0.14240597188472748,
+        0.009896964766085148
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "c80b0658f222d999c8c9d72869bf304db8cf1e8c371d6a8ecc47b5c7b288880e",
+      "row": 23,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 317,
+      "partition": "evaluation",
+      "probabilities": [
+        0.32844504714012146,
+        0.2907383143901825,
+        0.19300584495067596,
+        0.18781080842018127
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "cb26a8e694283962d43f24715e910502e703040b1dfc099f09d02c382bb25d94",
+      "row": 462,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 168,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1446753889322281,
+        0.22697147727012634,
+        0.35596147179603577,
+        0.2723916471004486
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "552ca9c5bae288b8b9b4ee73ae3ae3ed5965019a31770e90bbc1f74981ed2f93",
+      "row": 621,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 552,
+      "partition": "evaluation",
+      "probabilities": [
+        0.14062729477882385,
+        0.15907429158687592,
+        0.46225032210350037,
+        0.23804816603660583
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "6c18cdf8bb0ae049e237ed61b732f949119a0a4ad8b7a9a84a8fc32ad785b314",
+      "row": 209,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 244,
+      "partition": "evaluation",
+      "probabilities": [
+        0.05444737523794174,
+        0.3401065170764923,
+        0.40034016966819763,
+        0.20510587096214294
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "feb6996edf5432eee329b4dc38d0178fe8df593b5e07190877fc4ad9c49e85b5",
+      "row": 587,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 325,
+      "partition": "evaluation",
+      "probabilities": [
+        0.07336948066949844,
+        0.0950324535369873,
+        0.3957248032093048,
+        0.4358731806278229
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "160989f86a676655dccf82e48b9ce24a239f2d617704a978d5e57b51c6a9f0d0",
+      "row": 230,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 336,
+      "partition": "evaluation",
+      "probabilities": [
+        0.3643689751625061,
+        0.28945669531822205,
+        0.295062392950058,
+        0.051111988723278046
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "484fa75483f2a8a57a3b9beed94734f7c936ce8aac9b112748817f35a87f64a9",
+      "row": 680,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 313,
+      "partition": "evaluation",
+      "probabilities": [
+        0.03658466413617134,
+        0.18238352239131927,
+        0.5696458220481873,
+        0.21138602495193481
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "cbac0cb889d7c6ce9df8f490cbe15a9447cd6753534528d546419cd58f236383",
+      "row": 16,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 225,
+      "partition": "evaluation",
+      "probabilities": [
+        0.25795894861221313,
+        0.2576165497303009,
+        0.3119553327560425,
+        0.17246916890144348
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "62b3a93c891f52b323343a495b2586be43c2354a648e250a71ceb063cff1e73b",
+      "row": 739,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 439,
+      "partition": "evaluation",
+      "probabilities": [
+        0.13952457904815674,
+        0.3151383101940155,
+        0.34071314334869385,
+        0.20462390780448914
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "19947b02ab76a9d721ea38aebf0e6a4ad3d8ef101cef81a4edecd43bf1496e85",
+      "row": 761,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 233,
+      "partition": "evaluation",
+      "probabilities": [
+        0.42705726623535156,
+        0.192287415266037,
+        0.25714465975761414,
+        0.12351065129041672
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "c9301c0ff5de9031c40fe66667674a91cf7a7037b6d5f212bd05c76cba35c1d8",
+      "row": 123,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 339,
+      "partition": "evaluation",
+      "probabilities": [
+        0.420002281665802,
+        0.3009958863258362,
+        0.21692276000976562,
+        0.0620790533721447
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "8cea264f798b76b35e18d8830d7fe27ebb7091467ff0c7f017e01bfc258b43d2",
+      "row": 633,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 93,
+      "partition": "evaluation",
+      "probabilities": [
+        0.19917958974838257,
+        0.3624001741409302,
+        0.31602638959884644,
+        0.12239383906126022
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "9cfbdc02ed64f8179de6a0807ee774b328e45c43fa06fabc62f4a7c8ae885dcf",
+      "row": 715,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 329,
+      "partition": "evaluation",
+      "probabilities": [
+        0.22663722932338715,
+        0.25133824348449707,
+        0.4115304946899414,
+        0.11049407720565796
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "1700c38ff572baa6747a6cb2703b4577a38e229d3226811f34353debbcee5345",
+      "row": 725,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 437,
+      "partition": "evaluation",
+      "probabilities": [
+        0.2499343603849411,
+        0.2622704803943634,
+        0.38314732909202576,
+        0.10464785248041153
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "cc095f60c262adc8409185557bc44663a22f4d650b94809d436850fc0ae8ce7a",
+      "row": 991,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 473,
+      "partition": "evaluation",
+      "probabilities": [
+        0.015599265694618225,
+        0.08250921964645386,
+        0.4035545587539673,
+        0.4983369708061218
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "f2d9e6af46a0bd44537164ef55e0a18dc2d57c3ff9a0a09725305ebb12eb38b4",
+      "row": 790,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 444,
+      "partition": "evaluation",
+      "probabilities": [
+        0.10207882523536682,
+        0.1974078267812729,
+        0.4089800715446472,
+        0.29153338074684143
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "21fec0495088faaaa4083f1e1f62934d951d1a0f1288f04710e460ed7780591b",
+      "row": 180,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 250,
+      "partition": "evaluation",
+      "probabilities": [
+        0.47005894780158997,
+        0.20844712853431702,
+        0.24753066897392273,
+        0.07396336644887924
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "8b11a0103acaf13f80b38fa65b11851057596f27837cc9d38c7f69958b3cd222",
+      "row": 20,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 313,
+      "partition": "evaluation",
+      "probabilities": [
+        0.2729325294494629,
+        0.1964077651500702,
+        0.4537254273891449,
+        0.0769343376159668
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e6e1623d5dca540903f8e47c998e97dbe658343d0005d5cc7fa974e338725762",
+      "row": 827,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 322,
+      "partition": "evaluation",
+      "probabilities": [
+        0.04343440383672714,
+        0.07336275279521942,
+        0.33033832907676697,
+        0.5528645515441895
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "901555ab0819df6ad07e03256512adfec3f088ae2ff95110367b4b6c0b9ddb7f",
+      "row": 381,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 327,
+      "partition": "evaluation",
+      "probabilities": [
+        0.11660393327474594,
+        0.18074007332324982,
+        0.49057736992836,
+        0.21207869052886963
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e505d9c99d1ebc4db6f21948be324b8fb4c5d603a9a738cd6d46bb0de14e8f2c",
+      "row": 389,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 366,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1240360364317894,
+        0.16209587454795837,
+        0.48662427067756653,
+        0.22724388539791107
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "fa0d6a2ffad496a98ab9a12f77120cdf89aeeb8cf07d6afbae0d314a53aceb54",
+      "row": 197,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 507,
+      "partition": "evaluation",
+      "probabilities": [
+        0.23184698820114136,
+        0.14052751660346985,
+        0.4914478659629822,
+        0.13617761433124542
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "b0046d50315b6b6c819bc1c2484570c6093b6959a18b2368f78e8cc398d287f5",
+      "row": 71,
+      "label": "Hard",
+      "raw_label": "MEDIUM_HARD",
+      "words": 243,
+      "partition": "evaluation",
+      "probabilities": [
+        0.6609398722648621,
+        0.12527824938297272,
+        0.15473885834217072,
+        0.059043049812316895
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "f4d9339e476db3146958b5fc4957192120e2bafd1c6652cdfca8efa4375be4c9",
+      "row": 932,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 307,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1933695375919342,
+        0.3089867830276489,
+        0.38822081685066223,
+        0.10942287743091583
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "c4a6a1b4bc49743f801a9ee397eb9ab1c0c4090267c47add9185929d21408a34",
+      "row": 642,
+      "label": "Hard",
+      "raw_label": "HARD",
+      "words": 534,
+      "partition": "evaluation",
+      "probabilities": [
+        0.07558812201023102,
+        0.12368267774581909,
+        0.3861783742904663,
+        0.4145508408546448
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "ecec2ee2ef974e740837582ff5251b8e493c7ede7bf9d25aff6c47577b23d35d",
+      "row": 271,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 271,
+      "partition": "validation",
+      "probabilities": [
+        0.026764143258333206,
+        0.05794021114706993,
+        0.29682374000549316,
+        0.6184718608856201
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "57381cd312320c3c43633a1d37ad5d19454a440b46ffbfd8626349c3bbfe52ac",
+      "row": 942,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 454,
+      "partition": "validation",
+      "probabilities": [
+        0.07699119299650192,
+        0.11618494987487793,
+        0.3084166944026947,
+        0.4984072148799896
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "65331f9a0266ecc7027aea53186683d456a1ef247bc94d5204eaef586074cc1f",
+      "row": 128,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 544,
+      "partition": "validation",
+      "probabilities": [
+        0.08020782470703125,
+        0.12426874786615372,
+        0.4462333023548126,
+        0.3492901623249054
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "2d92d40e8f49c13335c549cd46ac083913e22e82e09fcf10cd07c36be8f98a8b",
+      "row": 394,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 690,
+      "partition": "validation",
+      "probabilities": [
+        0.09581620991230011,
+        0.0900128111243248,
+        0.40821588039398193,
+        0.40595507621765137
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "60fcc3419bc80dad4126c31b361de10a1eea395d9c20fc680ea34ec3d6652c72",
+      "row": 605,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 372,
+      "partition": "validation",
+      "probabilities": [
+        0.05136691778898239,
+        0.1021365374326706,
+        0.2765101492404938,
+        0.5699863433837891
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "f3f25d2c57f214da18c7f09f4a304d6023de2c18c43d9eeb70e984142a28b923",
+      "row": 370,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 423,
+      "partition": "validation",
+      "probabilities": [
+        0.034024570137262344,
+        0.13808989524841309,
+        0.21830245852470398,
+        0.6095830798149109
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "0f159028286c74ec7a6f16dc12f82603ba42b216753992b1ff99943938825bc4",
+      "row": 237,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 635,
+      "partition": "validation",
+      "probabilities": [
+        0.008178223855793476,
+        0.028571713715791702,
+        0.1513034701347351,
+        0.8119465708732605
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "e70f022088ea131959eb407f82466af1eb44d61d24d4f58111e9e9393ae3fc49",
+      "row": 424,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 258,
+      "partition": "validation",
+      "probabilities": [
+        0.11545415222644806,
+        0.08458861708641052,
+        0.2007942497730255,
+        0.5991629362106323
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "191ad174387590cba430884e87d08428a584ba3a7330793f0824ff9a37489fcc",
+      "row": 650,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 386,
+      "partition": "validation",
+      "probabilities": [
+        0.08435966819524765,
+        0.27953270077705383,
+        0.439790278673172,
+        0.19631731510162354
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "84b3184c83f1f287559cecc0030d0c6889592aeeeef42449d6bb1d8d1f792821",
+      "row": 434,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 304,
+      "partition": "validation",
+      "probabilities": [
+        0.21182742714881897,
+        0.15373459458351135,
+        0.4515049457550049,
+        0.18293292820453644
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "9c6961309db800bb5d4e699e3618a6438e0c80ed63fc59cdbed6f2bd1b2b564e",
+      "row": 18,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 435,
+      "partition": "validation",
+      "probabilities": [
+        0.1044987142086029,
+        0.10216392576694489,
+        0.33743950724601746,
+        0.45589783787727356
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "69b3451975d7b6e01dc3e2781ea91d8a179831244929ba95b2ed2232d5771e9f",
+      "row": 921,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 542,
+      "partition": "validation",
+      "probabilities": [
+        0.24538709223270416,
+        0.23489733040332794,
+        0.26698240637779236,
+        0.25273317098617554
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "61f233259bcb46c3270b5e3255ccd5c2e088d826d0e5cbdd25133027f20bfca6",
+      "row": 511,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 456,
+      "partition": "validation",
+      "probabilities": [
+        0.23655040562152863,
+        0.2753172218799591,
+        0.2617962062358856,
+        0.22633616626262665
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "402304b79d51dfe9445958726f3eec22a4ffc575c45a77a458e61b8cbd83d384",
+      "row": 534,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 369,
+      "partition": "validation",
+      "probabilities": [
+        0.18430578708648682,
+        0.27902108430862427,
+        0.364732950925827,
+        0.1719401478767395
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "605ec300f1c81ae87ea1ba9125e2286c3bdbda82e03a68b9bdee63d381575a13",
+      "row": 736,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 683,
+      "partition": "validation",
+      "probabilities": [
+        0.29719141125679016,
+        0.2699469029903412,
+        0.305249959230423,
+        0.1276116967201233
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "a32264302ac76b761420a611db5be9e4441b5ebc4f33fe263291d73e818b3734",
+      "row": 558,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 354,
+      "partition": "validation",
+      "probabilities": [
+        0.025412969291210175,
+        0.050045374780893326,
+        0.27779096364974976,
+        0.6467506885528564
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "c15a7f1b88c2231a567716c509c715aac4d023e2e58b292dbfdcd109e524ba6a",
+      "row": 490,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 202,
+      "partition": "validation",
+      "probabilities": [
+        0.2310035526752472,
+        0.3266790807247162,
+        0.32261961698532104,
+        0.11969772726297379
+      ],
+      "original_prediction": "Medium"
+    },
+    {
+      "id": "43b73d8fa81f61e2c305265eefd4b9df9613a9e4cdefcf14b1202cc5f8088b48",
+      "row": 734,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 231,
+      "partition": "validation",
+      "probabilities": [
+        0.3596790134906769,
+        0.2112199068069458,
+        0.3507903516292572,
+        0.07831072062253952
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "7388c0a819beb6a3d407065a51e72696fee0b897d70ddf7655decc77d1a26963",
+      "row": 731,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 638,
+      "partition": "validation",
+      "probabilities": [
+        0.09114349633455276,
+        0.22788849472999573,
+        0.27443528175354004,
+        0.4065327048301697
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "c96be9d832af3d2aaad073dd5674bf1b1b408bc78f766a1564e18e7dda9a7706",
+      "row": 861,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 273,
+      "partition": "validation",
+      "probabilities": [
+        0.1062667965888977,
+        0.15510202944278717,
+        0.4006449580192566,
+        0.33798614144325256
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "235ab04b114634afd5bf18bd87b20b37cae31bf489fb255598a1686a7ea5b73c",
+      "row": 903,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 362,
+      "partition": "validation",
+      "probabilities": [
+        0.0587487556040287,
+        0.15442880988121033,
+        0.2971438765525818,
+        0.48967862129211426
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "7f576d7f6a9b52a21b942806c939d671b43c20b330353fb64c7a8ce9c2927702",
+      "row": 571,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 393,
+      "partition": "validation",
+      "probabilities": [
+        0.08138233423233032,
+        0.17347373068332672,
+        0.32533740997314453,
+        0.4198065400123596
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "2a436447a1fa1227e8760aafc08459e1f173182c2c0af4f97b63a3a2e30ae431",
+      "row": 958,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 404,
+      "partition": "validation",
+      "probabilities": [
+        0.06133803352713585,
+        0.13471029698848724,
+        0.4319818913936615,
+        0.3719697594642639
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "04c7aa3d6541d79d91dda675072a81ae07310be8da615da631c031bcbc5ca9db",
+      "row": 753,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 389,
+      "partition": "validation",
+      "probabilities": [
+        0.035907045006752014,
+        0.07632404565811157,
+        0.33428850769996643,
+        0.5534804463386536
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "23f1b44b90e099b5fde5d22cab8d82a5bad79b30990217a575ad42990ffdba5f",
+      "row": 99,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 350,
+      "partition": "validation",
+      "probabilities": [
+        0.036520928144454956,
+        0.09614931046962738,
+        0.3830415904521942,
+        0.4842880964279175
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "e83caaeb5193b5180f5bd3f8e090def1352dca2152efbc789dc2ecbd255db7fd",
+      "row": 615,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 358,
+      "partition": "validation",
+      "probabilities": [
+        0.057055484503507614,
+        0.13487471640110016,
+        0.34005773067474365,
+        0.46801212430000305
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "aa41b619e0efe8bc30af3bf0e28a02b46d237859d6c73a6d75596112d3890024",
+      "row": 426,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 466,
+      "partition": "validation",
+      "probabilities": [
+        0.11840514838695526,
+        0.16680628061294556,
+        0.47616833448410034,
+        0.23862019181251526
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "58abaea66109e243cb2d89233a5248f193f7ec17f58b9cca3e2b13518473ac57",
+      "row": 705,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 228,
+      "partition": "validation",
+      "probabilities": [
+        0.07844095677137375,
+        0.11225810647010803,
+        0.3031613528728485,
+        0.5061395168304443
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "cfedaa527dd6a0c5140ce74d37967c76ab4b53235b75c5d0b7cb41581cfd5162",
+      "row": 751,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 861,
+      "partition": "validation",
+      "probabilities": [
+        0.02809578739106655,
+        0.10212456434965134,
+        0.3867572844028473,
+        0.4830223619937897
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "20510a8d96dee2b5ac9d68c7f545a83929fab949973664fccfe4bebad022190c",
+      "row": 989,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 193,
+      "partition": "validation",
+      "probabilities": [
+        0.1899896115064621,
+        0.2603415846824646,
+        0.406373530626297,
+        0.1432953178882599
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "998c64153eecee834e960525b520ce69ffe9844038e928bb04dce7b4171440d2",
+      "row": 865,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 794,
+      "partition": "evaluation",
+      "probabilities": [
+        0.05409007892012596,
+        0.10686072707176208,
+        0.450370192527771,
+        0.38867899775505066
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "e2049f01fdf08947092de8937f2c90277beee8aa56061d2d82d2c4653d14e667",
+      "row": 56,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 198,
+      "partition": "evaluation",
+      "probabilities": [
+        0.17178350687026978,
+        0.24785691499710083,
+        0.2918168604373932,
+        0.288542777299881
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "2f86dfcd1caa7ce9c4ab92f4d7cd5e75a66e792462308ef48f6efe0820a89935",
+      "row": 772,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 344,
+      "partition": "evaluation",
+      "probabilities": [
+        0.0242873877286911,
+        0.12633435428142548,
+        0.42539823055267334,
+        0.42398008704185486
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "3bafed2d0b8e7f9f03f27b99b59d710058460c651e1ecca2d9c15564126cd757",
+      "row": 856,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 213,
+      "partition": "evaluation",
+      "probabilities": [
+        0.38423824310302734,
+        0.18684890866279602,
+        0.3143433630466461,
+        0.11456947028636932
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "4cfa76768e5a3d9f56c1de0de244735f626cc4325232056fa2e4492e96ab4d83",
+      "row": 201,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 278,
+      "partition": "evaluation",
+      "probabilities": [
+        0.18291902542114258,
+        0.18095560371875763,
+        0.4125811755657196,
+        0.2235441654920578
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "dea99872defdfa9d2f0a673ea0a951e50d76e1c58b56d3be48f1043abe4d8ce5",
+      "row": 383,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 384,
+      "partition": "evaluation",
+      "probabilities": [
+        0.04745425656437874,
+        0.07101678848266602,
+        0.3132851719856262,
+        0.5682438015937805
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "5af57febdd5439ae85cd02c4035d591ebaaa1b4f2c2602da520328a885d8ad05",
+      "row": 302,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 511,
+      "partition": "evaluation",
+      "probabilities": [
+        0.08395960927009583,
+        0.20738309621810913,
+        0.4255702793598175,
+        0.28308701515197754
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "a256b999afe4ae44d4ba438ff26711829a44618bdb864868c7c64c2650a50fa2",
+      "row": 708,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 376,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1354561597108841,
+        0.2248116433620453,
+        0.2639092803001404,
+        0.37582287192344666
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "ad7494226962f891ccd3b0e559bf43f33a41f504dad4627bf3e3fde61441b1e9",
+      "row": 475,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 430,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1017187237739563,
+        0.13028083741664886,
+        0.284334272146225,
+        0.4836660921573639
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "d5293bb18ec96fe7199b4ce8f19a0b32c873bae09c155710442a0ff9cb820819",
+      "row": 501,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 728,
+      "partition": "evaluation",
+      "probabilities": [
+        0.01445807795971632,
+        0.07697011530399323,
+        0.23397774994373322,
+        0.6745940446853638
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "4bd57924b42511dbebcded9406c884f1f2a638a7f9f6207169b80d59fa22b3d4",
+      "row": 10,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 452,
+      "partition": "evaluation",
+      "probabilities": [
+        0.05857722461223602,
+        0.07840649783611298,
+        0.301582396030426,
+        0.5614338517189026
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "aa924cd94df658316a41f1c91135b14d2fb1531acfa587450351e745eea29707",
+      "row": 92,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 381,
+      "partition": "evaluation",
+      "probabilities": [
+        0.16817356646060944,
+        0.20169547200202942,
+        0.4455067217350006,
+        0.1846243292093277
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "454f9551aef3765f08f77210f31f4437c247eed0a33c54532abc7d1eacad8b4a",
+      "row": 920,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 393,
+      "partition": "evaluation",
+      "probabilities": [
+        0.07961573451757431,
+        0.1343916654586792,
+        0.4176347255706787,
+        0.36835777759552
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "168798cf12517e64da7f01db58e3c7349cd374bcca9a0d9fd74d40c01d80fa2e",
+      "row": 876,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 378,
+      "partition": "evaluation",
+      "probabilities": [
+        0.028360098600387573,
+        0.059092920273542404,
+        0.2586006820201874,
+        0.6539462208747864
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "329e5bea6be7302e962d9e4c47b049f44f758421df4c4c17b33913870655cb5e",
+      "row": 816,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 479,
+      "partition": "evaluation",
+      "probabilities": [
+        0.03240639716386795,
+        0.059805724769830704,
+        0.4212949573993683,
+        0.4864928424358368
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "e1accf0966a751dd66813d6a8fca654f13b7bb3058decbb74a50de1f9ca3405f",
+      "row": 455,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 270,
+      "partition": "evaluation",
+      "probabilities": [
+        0.08932019025087357,
+        0.12540605664253235,
+        0.33830884099006653,
+        0.44696494936943054
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "5f71a16f99e3cca71f7ff1778dc3d70cd4ca9f8ff8f0d3986a07723d681e4976",
+      "row": 127,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 306,
+      "partition": "evaluation",
+      "probabilities": [
+        0.3195967972278595,
+        0.18716908991336823,
+        0.21645992994308472,
+        0.27677416801452637
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "67c566de71ad1de697f620692be29a49d0b5a4d302d479bb56c997a46172f015",
+      "row": 845,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 264,
+      "partition": "evaluation",
+      "probabilities": [
+        0.11981388181447983,
+        0.2018919140100479,
+        0.35176369547843933,
+        0.32653048634529114
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "fc3273b539d8129f3818255c60ec872e8216835bc16b9deacdf065f8fd8ea7b5",
+      "row": 540,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 782,
+      "partition": "evaluation",
+      "probabilities": [
+        0.02595674619078636,
+        0.08369981497526169,
+        0.21992942690849304,
+        0.6704140305519104
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "463e0a4b360d0c96c78e7caefb73fa7fee296d8c5f636e0a37f635939add5b95",
+      "row": 546,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 380,
+      "partition": "evaluation",
+      "probabilities": [
+        0.27756914496421814,
+        0.24609677493572235,
+        0.243626207113266,
+        0.2327079176902771
+      ],
+      "original_prediction": "Easy"
+    },
+    {
+      "id": "be1290429d7d7d4f418861086350399cafc30d2cf9907608c5cbb12f1d236e51",
+      "row": 626,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 618,
+      "partition": "evaluation",
+      "probabilities": [
+        0.027927488088607788,
+        0.06098337844014168,
+        0.2312799096107483,
+        0.6798091530799866
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "4e33f5d116a3daee3b963377777915182d72b9bc7abcd24307eed440db38ba75",
+      "row": 303,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 470,
+      "partition": "evaluation",
+      "probabilities": [
+        0.030625997111201286,
+        0.09184692054986954,
+        0.36906033754348755,
+        0.5084667205810547
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "a4a7ec78d33b7afd3fe51ad47357c53ef8895212b5057d7b031e80cc1e56e2d9",
+      "row": 375,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 524,
+      "partition": "evaluation",
+      "probabilities": [
+        0.05106755346059799,
+        0.17607374489307404,
+        0.34583038091659546,
+        0.4270283579826355
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "a400ada8ad3b5625397f03b9cbd5c89aad57797f538f4143ac3d73b85cea4208",
+      "row": 46,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 546,
+      "partition": "evaluation",
+      "probabilities": [
+        0.028126120567321777,
+        0.07578600198030472,
+        0.34804826974868774,
+        0.5480396151542664
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "4a9643657a427a680225dd99f7cabb94e7e1c21dc203127a99d129ac1c84898c",
+      "row": 835,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 417,
+      "partition": "evaluation",
+      "probabilities": [
+        0.061432886868715286,
+        0.0921698585152626,
+        0.2549935579299927,
+        0.5914037227630615
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "487fc7f78a7668cc72b2c06db17a3beadcd0932fe28a4846c1fc620118d0617f",
+      "row": 628,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 459,
+      "partition": "evaluation",
+      "probabilities": [
+        0.07703708112239838,
+        0.09982293844223022,
+        0.2507209777832031,
+        0.5724189281463623
+      ],
+      "original_prediction": "Cannot Solve"
+    },
+    {
+      "id": "64918db06d793c95bb5233a9487c5f3121bc23764652a4ee16266ef4adf0702f",
+      "row": 445,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 576,
+      "partition": "evaluation",
+      "probabilities": [
+        0.30272993445396423,
+        0.20711566507816315,
+        0.38376384973526,
+        0.10639055073261261
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "c322d1121ede2206d0c730e9387736a6a0a0035d50437d8a498f28c90ac312d2",
+      "row": 116,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 459,
+      "partition": "evaluation",
+      "probabilities": [
+        0.038843899965286255,
+        0.14609362185001373,
+        0.43286871910095215,
+        0.38219380378723145
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "08ad12c5cc99c18e3dca0469eb576b9666d522b9989da18c27d610f1556167b8",
+      "row": 184,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 153,
+      "partition": "evaluation",
+      "probabilities": [
+        0.1405671387910843,
+        0.25636258721351624,
+        0.37333905696868896,
+        0.2297312617301941
+      ],
+      "original_prediction": "Hard"
+    },
+    {
+      "id": "1af54a437bbc8b3120684dccfd50dd21ad20852c3b9d98d2eaaa67383dfbc25e",
+      "row": 976,
+      "label": "Cannot Solve",
+      "raw_label": "VERY_HARD",
+      "words": 414,
+      "partition": "evaluation",
+      "probabilities": [
+        0.017223984003067017,
+        0.032813750207424164,
+        0.22740715742111206,
+        0.7225551605224609
+      ],
+      "original_prediction": "Cannot Solve"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "policy": "threshold",
+  "health": {
+    "status": "ok",
+    "service": "prompt-difficulty-predictor",
+    "version": "0.1.0"
+  },
+  "results": [
+    {
+      "prompt": "Write a function that returns the sum of two integers.",
+      "response": {
+        "predictor": "neural",
+        "difficulty": "Easy",
+        "confidence": 0.9985509514808655,
+        "estimated_success_rate": null,
+        "model_target": "TACO",
+        "details": {
+          "description": "La red estima la dificultad según las etiquetas de TACO. Cannot Solve corresponde a la categoría Very Hard de TACO. La confianza es la probabilidad original de la clase elegida, sin calibrar; no mide la probabilidad de éxito de Llama.",
+          "word_count": 10,
+          "line_count": 1,
+          "features_detected": []
+        }
+      }
+    },
+    {
+      "prompt": "Count Hamiltonian paths in a directed graph using bitmask dynamic programming.",
+      "response": {
+        "predictor": "neural",
+        "difficulty": "Medium",
+        "confidence": 0.40572023391723633,
+        "estimated_success_rate": null,
+        "model_target": "TACO",
+        "details": {
+          "description": "La red estima la dificultad según las etiquetas de TACO. Cannot Solve corresponde a la categoría Very Hard de TACO. La confianza es la probabilidad original de la clase elegida, sin calibrar; no mide la probabilidad de éxito de Llama.",
+          "word_count": 11,
+          "line_count": 1,
+          "features_detected": []
+        }
+      }
+    },
+    {
+      "prompt": "Find the shortest path in a weighted graph using Dijkstra algorithm.",
+      "response": {
+        "predictor": "neural",
+        "difficulty": "Medium",
+        "confidence": 0.503902018070221,
+        "estimated_success_rate": null,
+        "model_target": "TACO",
+        "details": {
+          "description": "La red estima la dificultad según las etiquetas de TACO. Cannot Solve corresponde a la categoría Very Hard de TACO. La confianza es la probabilidad original de la clase elegida, sin calibrar; no mide la probabilidad de éxito de Llama.",
+          "word_count": 11,
+          "line_count": 1,
+          "features_detected": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        PDP_SOURCE_REVISION: ${PDP_SOURCE_REVISION:-unknown}
+    ports:
+      - "127.0.0.1:${PDP_PORT:-8001}:8000"
+    environment:
+      PDP_PREDICTOR: neural
+      PDP_DECISION_POLICY: ${PDP_DECISION_POLICY:-argmax}
+      HF_HOME: /app/.cache/huggingface
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - huggingface_cache:/app/.cache/huggingface
+
+volumes:
+  huggingface_cache:
